@@ -2,47 +2,18 @@ import Verso
 import VersoManual
 import VersoBlueprint
 import DLDS.Compression.ContractionScan.Driver
-import DLDS.Compression.ContractionScan.Instances
-import DLDS.Instances.FiveVertices.EdgeAndThreeIsolates
-import DLDS.Instances.FiveVertices.EmptyFive
-import DLDS.Instances.FiveVertices.FiveVertexPath
-import DLDS.Instances.FiveVertices.MatchingAndIsolate
-import DLDS.Instances.FiveVertices.PathAndTwoIsolates
+import DLDS.Compression.ContractionScan.Independence
+import DLDS.Compression.ContractionScan.Sharing
+import DLDS.NonHamiltonicity.RulesAlone.Acceptance
 
 open Verso.Genre Verso.Genre.Manual Informal
 set_option maxRecDepth 32768
 
-#doc (Manual) "Coverage · 3" =>
+#doc (Manual) "Compressed proofs are accepted" =>
 
-:::theorem "d-2f31176b59a628b6" (lean := "DLDS.Instances.TwoK2.compressed_valid")
-Table 4.2
-
-`DLDS.Instances.TwoK2.compressed_valid`
-
-```
-DLDS.Instances.TwoK2.compressed_valid : DLDS.Flow.Valid DLDS.Instances.TwoK2.compressedGraph
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.TwoK2.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.TwoK2.Guarded.formed._native.native_decide.ax_1_1`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Instances.lean#L90)
-:::
-
-:::theorem "d-e156e32cf9c00134" (lean := "DLDS.Instances.TwoK2.no_hamiltonian_cycle")
-Table 4.2
-
-`DLDS.Instances.TwoK2.no_hamiltonian_cycle`
-
-```
-DLDS.Instances.TwoK2.no_hamiltonian_cycle : ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
-    (DLDS.NonHamiltonicity.HamiltonianContext.Positional.formalGraph DLDS.Instances.TwoK2.sourceData
-      DLDS.Instances.TwoK2.Guarded.source_checked)
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.TwoK2.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.TwoK2.Guarded.formed._native.native_decide.ax_1_1`, `DLDS.Instances.TwoK2.Guarded.goal_eq._native.native_decide.ax_1_1`, `DLDS.Instances.TwoK2.Guarded.source_checked._native.native_decide.ax_1_1`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Instances.lean#L249)
-:::
+%%%
+number := false
+%%%
 
 :::definition "d-285056e547f35a06" (lean := "DLDS.Compression.compress")
 Definition 4.3 Compression
@@ -58,137 +29,159 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Driver.lean#L87)
 :::
 
-:::theorem "d-8c73d8c3074f6fc2" (lean := "DLDS.Instances.EdgeAndThreeIsolates.compressed_valid")
-Table 4.3
+:::theorem "d-9a0c2955a8ab2dab" (lean := "DLDS.Compression.compress_valid")
+Theorem 4.4 The compressed proof of a closed tree is valid
 
-`DLDS.Instances.EdgeAndThreeIsolates.compressed_valid`
+`DLDS.Compression.compress_valid`
 
 ```
-DLDS.Instances.EdgeAndThreeIsolates.compressed_valid : DLDS.Flow.Valid
-  DLDS.Instances.EdgeAndThreeIsolates.compressedGraph
+DLDS.Compression.compress_valid : ∀ (t : DLDS.NaturalDeduction.Tree),
+  t.wellFormedB = true →
+    t.dependencies = [] →
+      DLDS.Flow.Valid (DLDS.Compression.compress t) ∧
+        ∃ v,
+          DLDS.Compression.HorizontalCompressionInput.RootAt (DLDS.Compression.compress t) v ∧ v.FORMULA = t.conclusion
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.EdgeAndThreeIsolates.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.EdgeAndThreeIsolates.Guarded.formed._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/EdgeAndThreeIsolates.lean#L113)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Driver.lean#L206)
 :::
 
-:::theorem "d-8bf803221074d8d4" (lean := "DLDS.Instances.EdgeAndThreeIsolates.no_hamiltonian_cycle")
-Table 4.3
+:::theorem "d-3fc4faed13e3dea0" (lean := "DLDS.Compression.compress_eq_compressGraph")
+Theorem 4.4 The compressed proof of a closed tree is valid
 
-`DLDS.Instances.EdgeAndThreeIsolates.no_hamiltonian_cycle`
+`DLDS.Compression.compress_eq_compressGraph`
 
 ```
-DLDS.Instances.EdgeAndThreeIsolates.no_hamiltonian_cycle : ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
-    (DLDS.NonHamiltonicity.HamiltonianContext.Positional.formalGraph DLDS.Instances.EdgeAndThreeIsolates.sourceData
-      DLDS.Instances.EdgeAndThreeIsolates.Guarded.source_checked)
+DLDS.Compression.compress_eq_compressGraph : ∀ (t : DLDS.NaturalDeduction.Tree),
+  DLDS.Compression.compress t =
+    DLDS.Compression.compressGraph t.conclusion (DLDS.Compression.HorizontalCompressionInput.ndTreeToGraph t)
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.EdgeAndThreeIsolates.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.EdgeAndThreeIsolates.Guarded.formed._native.native_decide.ax_1_1`, `DLDS.Instances.EdgeAndThreeIsolates.Guarded.goal_eq._native.native_decide.ax_1_1`, `DLDS.Instances.EdgeAndThreeIsolates.Guarded.source_checked._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/EdgeAndThreeIsolates.lean#L116)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Independence.lean#L62)
 :::
 
-:::theorem "d-d2948c5d720af811" (lean := "DLDS.Instances.EmptyFive.compressed_valid")
-Table 4.3
+:::theorem "d-8ab66d6761e317ec" (lean := "DLDS.Compression.compress_nodes_le")
+Theorem 4.4 The compressed proof of a closed tree is valid
 
-`DLDS.Instances.EmptyFive.compressed_valid`
+`DLDS.Compression.compress_nodes_le`
 
 ```
-DLDS.Instances.EmptyFive.compressed_valid : DLDS.Flow.Valid DLDS.Instances.EmptyFive.compressedGraph
+DLDS.Compression.compress_nodes_le : ∀ (t : DLDS.NaturalDeduction.Tree),
+  (DLDS.Compression.compress t).NODES.length ≤
+    (DLDS.Compression.HorizontalCompressionInput.ndTreeToGraph t).NODES.length
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.EmptyFive.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.EmptyFive.Guarded.formed._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/EmptyFive.lean#L83)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Driver.lean#L217)
 :::
 
-:::theorem "d-30ca1be03127cd26" (lean := "DLDS.Instances.EmptyFive.no_hamiltonian_cycle")
-Table 4.3
+:::theorem "d-c5f28706a6b2c7db" (lean := "DLDS.Compression.compress_eq_compressRules_of_accepted")
+Section 4.3
 
-`DLDS.Instances.EmptyFive.no_hamiltonian_cycle`
+`DLDS.Compression.compress_eq_compressRules_of_accepted`
 
 ```
-DLDS.Instances.EmptyFive.no_hamiltonian_cycle : ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
-    (DLDS.NonHamiltonicity.HamiltonianContext.Positional.formalGraph DLDS.Instances.EmptyFive.sourceData
-      DLDS.Instances.EmptyFive.Guarded.source_checked)
+DLDS.Compression.compress_eq_compressRules_of_accepted : ∀ (t : DLDS.NaturalDeduction.Tree),
+  DLDS.Compression.accepted t (DLDS.Compression.compressRules t) = true →
+    DLDS.Compression.compress t = DLDS.Compression.compressRules t
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.EmptyFive.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.EmptyFive.Guarded.formed._native.native_decide.ax_1_1`, `DLDS.Instances.EmptyFive.Guarded.goal_eq._native.native_decide.ax_1_1`, `DLDS.Instances.EmptyFive.Guarded.source_checked._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/EmptyFive.lean#L86)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Driver.lean#L95)
 :::
 
-:::theorem "d-0d48eea491faa350" (lean := "DLDS.Instances.FiveVertexPath.compressed_valid")
-Table 4.3
+:::theorem "d-927ce74ac6b4dd7f" (lean := "DLDS.Size.SharingFamily.compress_eq_compressRules")
+Section 4.3
 
-`DLDS.Instances.FiveVertexPath.compressed_valid`
+`DLDS.Size.SharingFamily.compress_eq_compressRules`
 
 ```
-DLDS.Instances.FiveVertexPath.compressed_valid : DLDS.Flow.Valid DLDS.Instances.FiveVertexPath.compressedGraph
+DLDS.Size.SharingFamily.compress_eq_compressRules : ∀ (k : ℕ),
+  DLDS.Compression.compress (DLDS.Size.SharingFamily.tree k) =
+    DLDS.Compression.compressRules (DLDS.Size.SharingFamily.tree k)
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.FiveVertexPath.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.FiveVertexPath.Guarded.formed._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/FiveVertexPath.lean#L205)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Sharing.lean#L126)
 :::
 
-:::theorem "d-e34f463ecf38ee3e" (lean := "DLDS.Instances.FiveVertexPath.no_hamiltonian_cycle")
-Table 4.3
+:::theorem "d-1f15773b03711346" (lean := "DLDS.NonHamiltonicity.rules_accepted")
+Theorem 4.5 The rules on proofs of non-Hamiltonicity
 
-`DLDS.Instances.FiveVertexPath.no_hamiltonian_cycle`
+`DLDS.NonHamiltonicity.rules_accepted`
 
 ```
-DLDS.Instances.FiveVertexPath.no_hamiltonian_cycle : ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
-    (DLDS.NonHamiltonicity.HamiltonianContext.Positional.formalGraph DLDS.Instances.FiveVertexPath.sourceData
-      DLDS.Instances.FiveVertexPath.Guarded.source_checked)
+DLDS.NonHamiltonicity.rules_accepted : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
+  [inst : DecidableRel g.edge],
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g →
+    ∃ t,
+      DLDS.NonHamiltonicity.generate? (DLDS.NonHamiltonicity.adjacency g) g.n = some t ∧
+        DLDS.Compression.accepted t (DLDS.Compression.compressRules t) = true
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.FiveVertexPath.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.FiveVertexPath.Guarded.formed._native.native_decide.ax_1_1`, `DLDS.Instances.FiveVertexPath.Guarded.goal_eq._native.native_decide.ax_1_1`, `DLDS.Instances.FiveVertexPath.Guarded.source_checked._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/FiveVertexPath.lean#L208)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/RulesAlone/Acceptance.lean#L39)
 :::
 
-:::theorem "d-0f3c7143e9136532" (lean := "DLDS.Instances.MatchingAndIsolate.compressed_valid")
-Table 4.3
+:::theorem "d-63049559e67dbc1c" (lean := "DLDS.NonHamiltonicity.schema_rules_accepted")
+Theorem 4.5 The rules on proofs of non-Hamiltonicity
 
-`DLDS.Instances.MatchingAndIsolate.compressed_valid`
+`DLDS.NonHamiltonicity.schema_rules_accepted`
 
 ```
-DLDS.Instances.MatchingAndIsolate.compressed_valid : DLDS.Flow.Valid DLDS.Instances.MatchingAndIsolate.compressedGraph
+DLDS.NonHamiltonicity.schema_rules_accepted : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
+  [inst : DecidableRel g.edge],
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g →
+    have t := DLDS.NonHamiltonicity.schemaTree (DLDS.NonHamiltonicity.adjacency g) g.n;
+    DLDS.Compression.accepted t (DLDS.Compression.compressRules t) = true
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.MatchingAndIsolate.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.MatchingAndIsolate.Guarded.formed._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/MatchingAndIsolate.lean#L122)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/RulesAlone/Acceptance.lean#L47)
 :::
 
-:::theorem "d-8c36037057928d80" (lean := "DLDS.Instances.MatchingAndIsolate.no_hamiltonian_cycle")
-Table 4.3
+:::theorem "d-d23653d1a7fcd69d" (lean := "DLDS.NonHamiltonicity.Covering.rules_accepted")
+Theorem 4.5 The rules on proofs of non-Hamiltonicity
 
-`DLDS.Instances.MatchingAndIsolate.no_hamiltonian_cycle`
+`DLDS.NonHamiltonicity.Covering.rules_accepted`
 
 ```
-DLDS.Instances.MatchingAndIsolate.no_hamiltonian_cycle : ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
-    (DLDS.NonHamiltonicity.HamiltonianContext.Positional.formalGraph DLDS.Instances.MatchingAndIsolate.sourceData
-      DLDS.Instances.MatchingAndIsolate.Guarded.source_checked)
+DLDS.NonHamiltonicity.Covering.rules_accepted : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
+  [inst : DecidableRel g.edge],
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g →
+    have t := DLDS.NonHamiltonicity.Covering.naiveTree (DLDS.NonHamiltonicity.adjacency g) g.n;
+    DLDS.Compression.accepted t (DLDS.Compression.compressRules t) = true
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.MatchingAndIsolate.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.MatchingAndIsolate.Guarded.formed._native.native_decide.ax_1_1`, `DLDS.Instances.MatchingAndIsolate.Guarded.goal_eq._native.native_decide.ax_1_1`, `DLDS.Instances.MatchingAndIsolate.Guarded.source_checked._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/MatchingAndIsolate.lean#L125)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/RulesAlone/Acceptance.lean#L54)
 :::
 
-:::theorem "d-7ddfa78bcb35620c" (lean := "DLDS.Instances.PathAndTwoIsolates.compressed_valid")
-Table 4.3
+:::theorem "d-a9fe1a590d4a3997" (lean := "DLDS.NonHamiltonicity.compress_eq_compressRules")
+Theorem 4.5 The rules on proofs of non-Hamiltonicity
 
-`DLDS.Instances.PathAndTwoIsolates.compressed_valid`
+`DLDS.NonHamiltonicity.compress_eq_compressRules`
 
 ```
-DLDS.Instances.PathAndTwoIsolates.compressed_valid : DLDS.Flow.Valid DLDS.Instances.PathAndTwoIsolates.compressedGraph
+DLDS.NonHamiltonicity.compress_eq_compressRules : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
+  [inst : DecidableRel g.edge],
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g →
+    ∀ (t : DLDS.NaturalDeduction.Tree),
+      DLDS.NonHamiltonicity.generate? (DLDS.NonHamiltonicity.adjacency g) g.n = some t →
+        DLDS.Compression.compress t = DLDS.Compression.compressRules t
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound`, `DLDS.Instances.PathAndTwoIsolates.Guarded.closed._native.native_decide.ax_1_1`, `DLDS.Instances.PathAndTwoIsolates.Guarded.formed._native.native_decide.ax_1_1`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Instances/FiveVertices/PathAndTwoIsolates.lean#L143)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/RulesAlone/Acceptance.lean#L61)
 :::

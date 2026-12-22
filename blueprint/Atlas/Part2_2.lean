@@ -1,275 +1,117 @@
 import Verso
 import VersoManual
 import VersoBlueprint
-import DLDS.Search.BinarySelector
-import DLDS.Search.LocalTests
-import DLDS.Search.ReadingSelectors
-import DLDS.Search.ReadingTests
-import DLDS.Search.SelectorOracle
-import DLDS.Search.StructuredCombinedOracle
+import DLDS.Flow.Grid.BranchingCompleteness
+import DLDS.ProofSearch.GridSearch.BinaryCircuit
+import DLDS.ProofSearch.GridSearch.BinaryDensity
+import DLDS.ProofSearch.GridSearch.BinaryResources
+import DLDS.Size.Bits.AssignmentEncoding
 
 open Verso.Genre Verso.Genre.Manual Informal
 set_option maxRecDepth 32768
 
-#doc (Manual) "Verification and proof search · 3" =>
+#doc (Manual) "Proof search on the grid" =>
 
-:::theorem "d-a61b257c0adf9e9e" (lean := "DLDS.Search.BinarySelector.rejected_binary_density")
-Proposition 5.8 Failures of the combined test
+%%%
+number := false
+%%%
 
-`DLDS.Search.BinarySelector.rejected_binary_density`
+:::theorem "d-9b35c359f22c4d8d" (lean := "DLDS.ProofSearch.derivable_iff_marked")
+Theorem 5.5 Proof search is sound and complete
 
-```
- @DLDS.Search.BinarySelector.rejected_binary_density : ∀ {X : Type u_1} [inst : Fintype X] (C : X → Bool)
-  (k : DLDS.Flow.Kernel) (d : Graph) (c : DLDS.Flow.Certificate),
-  ¬DLDS.Flow.Certificate.Accepted k d c →
-    Fintype.card (X × Fin (2 ^ DLDS.Search.BinarySelector.selectorWidth d)) ≤
-      2 * (DLDS.Flow.Positions.positions d).length *
-        Fintype.card { p // (C p.1 && DLDS.Search.BinarySelector.binaryTest k d c p.2) = false }
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/BinarySelector.lean#L63)
-:::
-
-:::theorem "d-a575f97a6c2d4bde" (lean := "DLDS.Search.LocalTests.accepted_iff_all_tests")
-Proposition 5.8 Failures of the combined test
-
-`DLDS.Search.LocalTests.accepted_iff_all_tests`
+`DLDS.ProofSearch.derivable_iff_marked`
 
 ```
-DLDS.Search.LocalTests.accepted_iff_all_tests : ∀ (k : DLDS.Flow.Kernel) (d : Graph) (c : DLDS.Flow.Certificate),
-  DLDS.Flow.Certificate.Accepted k d c ↔
-    (∀ (y : Fin (DLDS.Search.LocalTests.localPositions d).length), DLDS.Search.LocalTests.localTest k d c y = true) ∧
-      ∀ (z : Fin (DLDS.Search.LocalTests.rootPositions d).length), DLDS.Search.LocalTests.rootTest k d c z = true
-```
-
-Axioms: `propext`, `Quot.sound`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/LocalTests.lean#L66)
-:::
-
-:::theorem "d-5b074496e3f4d421" (lean := "DLDS.Search.LocalTests.valid_iff_tests")
-Proposition 5.8 Failures of the combined test
-
-`DLDS.Search.LocalTests.valid_iff_tests`
-
-```
-DLDS.Search.LocalTests.valid_iff_tests : ∀ (productionList : DLDS.Flow.ProductionList) (d : Graph),
-  DLDS.Flow.ValidWith productionList d ↔
-    ∃ c,
-      (∀ (y : Fin (DLDS.Search.LocalTests.localPositions d).length),
-          DLDS.Search.LocalTests.localTest (DLDS.Flow.ProductionRows.kernel productionList) d c y = true) ∧
-        ∀ (z : Fin (DLDS.Search.LocalTests.rootPositions d).length),
-          DLDS.Search.LocalTests.rootTest (DLDS.Flow.ProductionRows.kernel productionList) d c z = true
+DLDS.ProofSearch.derivable_iff_marked : ∀ (goal : Formula),
+  DLDS.NaturalDeduction.Derives [] goal ↔
+    ∃ fs height K assignment, DLDS.Flow.Semantic.BranchingGrid.occurrenceMarkedB fs goal height K assignment = true
 ```
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/LocalTests.lean#L113)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/Grid/BranchingCompleteness.lean#L573)
 :::
 
-:::theorem "d-7b33a6814404a487" (lean := "DLDS.Search.ReadingTests.valid_all_pass")
-Proposition 5.9 Readings and root checks
+:::theorem "d-c8ccf968a941f100" (lean := "DLDS.ProofSearch.LevelAssignments.readOrbit_card")
+Section 5.4
 
-`DLDS.Search.ReadingTests.valid_all_pass`
+`DLDS.ProofSearch.LevelAssignments.readOrbit_card`
 
 ```
- @DLDS.Search.ReadingTests.valid_all_pass : ∀ {productionList : DLDS.Flow.ProductionList} {d : Graph},
-  DLDS.Flow.ValidWith productionList d →
-    ∃ c,
-      ∀ (X : Type u_1) (reading : X → DLDS.Flow.ReadingTrees.ReadingTree)
-        (p :
-          X ×
-            Fin (DLDS.Search.LocalTests.localPositions d).length × Fin (DLDS.Search.LocalTests.rootPositions d).length),
-        DLDS.Search.LocalTests.combinedTest (fun x => DLDS.Search.ReadingTests.readingTest productionList d (reading x))
-            (DLDS.Search.LocalTests.localTest (DLDS.Flow.ProductionRows.kernel productionList) d c)
-            (DLDS.Search.LocalTests.rootTest (DLDS.Flow.ProductionRows.kernel productionList) d c) p =
-          true
+DLDS.ProofSearch.LevelAssignments.readOrbit_card : ∀ (fs : List Formula) (goal : Formula) (height : ℕ)
+  (assignment : DLDS.ProofSearch.GridSearch.LevelAssignments.Counting.Assignment fs height),
+  Fintype.card (DLDS.ProofSearch.GridSearch.LevelAssignments.Counting.ReadOrbit fs goal height assignment) =
+    (DLDS.ProofSearch.GridSearch.InstructionAlphabet.alphabetFor fs).length ^
+      (fs.length * height - DLDS.ProofSearch.GridSearch.LevelAssignments.Counting.readCount fs goal height assignment)
 ```
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/ReadingTests.lean#L54)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Size/Bits/AssignmentEncoding.lean#L105)
 :::
 
-:::theorem "d-14552be4a2d10922" (lean := "DLDS.Search.ReadingTests.invalid_density")
-Proposition 5.9 Readings and root checks
+:::theorem "d-9c18ddabcd864933" (lean := "DLDS.ProofSearch.marked_density")
+Theorem 5.6 Density of marked values
 
-`DLDS.Search.ReadingTests.invalid_density`
+`DLDS.ProofSearch.marked_density`
 
 ```
- @DLDS.Search.ReadingTests.invalid_density : ∀ {productionList : DLDS.Flow.ProductionList} {d : Graph},
-  ¬DLDS.Flow.ValidWith productionList d →
-    ∀ (c : DLDS.Flow.Certificate) (X : Type u_1) [inst : Fintype X] (reading : X → DLDS.Flow.ReadingTrees.ReadingTree),
-      Fintype.card
-          (X ×
-            Fin (DLDS.Search.LocalTests.localPositions d).length ×
-              Fin (DLDS.Search.LocalTests.rootPositions d).length) ≤
-        (DLDS.Flow.Positions.positions d).length *
-          Fintype.card
-            { p //
-              DLDS.Search.LocalTests.combinedTest
-                  (fun x => DLDS.Search.ReadingTests.readingTest productionList d (reading x))
-                  (DLDS.Search.LocalTests.localTest (DLDS.Flow.ProductionRows.kernel productionList) d c)
-                  (DLDS.Search.LocalTests.rootTest (DLDS.Flow.ProductionRows.kernel productionList) d c) p =
-                false }
+DLDS.ProofSearch.marked_density : ∀ (goal : Formula),
+  DLDS.NaturalDeduction.Derives [] goal →
+    ∃ tree,
+      tree.wellFormedB = true ∧
+        tree.conclusion = goal ∧
+          tree.dependencies = [] ∧
+            ∀ (h : ℕ),
+              tree.nodeCount ≤ h →
+                2 ^
+                    (DLDS.ProofSearch.GridSearch.binaryRowWidth tree.formulas.length
+                        (tree.formulas.length + tree.nodeCount) *
+                      (h - tree.nodeCount)) ≤
+                  Fintype.card
+                    (DLDS.ProofSearch.GridSearch.BinaryFlippingRegisters tree.formulas goal h
+                      (tree.formulas.length + tree.nodeCount))
 ```
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/ReadingTests.lean#L65)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/ProofSearch/GridSearch/BinaryDensity.lean#L109)
 :::
 
-:::theorem "d-a0ba7e83e418be8c" (lean := "DLDS.Search.ReadingTests.root_fails_iff_readings")
-Proposition 5.9 Readings and root checks
+:::theorem "d-c9b230c0d0f2b2d1" (lean := "DLDS.ProofSearch.oracle_xor")
+Theorem 5.7 The proof-search oracle
 
-`DLDS.Search.ReadingTests.root_fails_iff_readings`
+`DLDS.ProofSearch.oracle_xor`
 
 ```
- @DLDS.Search.ReadingTests.root_fails_iff_readings : ∀ {productionList : DLDS.Flow.ProductionList} {d : Graph}
-  {c : DLDS.Flow.Certificate},
-  (∀ (y : Fin (DLDS.Search.LocalTests.localPositions d).length),
-      DLDS.Search.LocalTests.localTest (DLDS.Flow.ProductionRows.kernel productionList) d c y = true) →
-    ∀ {v : Vertex},
-      v ∈ d.NODES →
-        (Graph.neighborhood.outgoing v d).isEmpty = true →
-          ∀ (slot : ℕ),
-            DLDS.Flow.Positions.FailedAt (DLDS.Flow.ProductionRows.kernel productionList) d c
-                (DLDS.Flow.Position.rootDischarge slot v) ↔
-              (∃ k,
-                  DLDS.Flow.ReadingTrees.vertex k = v ∧
-                    DLDS.Search.ReadingTests.readingTest productionList d k = false) ∨
-                ¬∃ k, DLDS.Flow.ProductionReadings.occurrenceAt productionList d v k
+DLDS.ProofSearch.oracle_xor : ∀ (fs : List Formula) (goal : Formula) (h K : ℕ)
+  (register : DLDS.ProofSearch.GridSearch.BinaryRegister fs.length h K) (target : Bool),
+  DLDS.Search.Circuit.eval (DLDS.ProofSearch.GridSearch.binaryPrefixCircuit fs goal h K)
+      (DLDS.ProofSearch.GridSearch.binaryRegisterState fs goal h K register target) =
+    DLDS.ProofSearch.GridSearch.binaryRegisterState fs goal h K register
+      (target ^^
+        DLDS.ProofSearch.GridSearch.prefixMarkedB fs goal h K (DLDS.ProofSearch.GridSearch.binaryDecode register))
 ```
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/ReadingTests.lean#L114)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/ProofSearch/GridSearch/BinaryCircuit.lean#L59)
 :::
 
-:::theorem "d-b583bafe5c0de0d2" (lean := "DLDS.Search.SelectorOracle.oracle_xor_selector")
-Proposition 5.9 Readings and root checks
+:::theorem "d-9b9eb7f6b4fbbb11" (lean := "DLDS.ProofSearch.polynomial_resources")
+Theorem 5.7 The proof-search oracle
 
-`DLDS.Search.SelectorOracle.oracle_xor_selector`
+`DLDS.ProofSearch.polynomial_resources`
 
 ```
- @DLDS.Search.SelectorOracle.oracle_xor_selector : ∀ {F : ℕ} (l : DLDS.Search.Circuit.Permitted.Layout F) (graph : Graph)
-  (productionList : DLDS.Flow.ProductionList) (shape : Fin l.shapes.length)
-  (profiles : Fin l.shapes[shape].keys.length → List DLDS.Flow.Routes.Route) (fits : l.Fits shape profiles)
-  (index : Fin (2 ^ l.indexBits)) (target : Bool),
-  l.shapes.length ≤ 2 ^ l.shapeBits →
-    (DLDS.Flow.Positions.positions graph).length ≤ 2 ^ l.indexBits →
-      ([] :: DLDS.Search.Circuit.graphWords l.shapes[shape].graph).length ≤ 2 ^ l.wordBits →
-        (∀ v ∈ graph.NODES, ∃ i, l.basis i = v.FORMULA) →
-          ∀ (width : l.indexBits = DLDS.Search.BinarySelector.selectorWidth graph),
-            DLDS.Search.Circuit.eval (DLDS.Flow.Circuit.program l graph productionList).oracle
-                (DLDS.Search.Circuit.Permitted.inputTarget (DLDS.Flow.Circuit.program l graph productionList)
-                  (l.encode shape profiles fits index) target) =
-              DLDS.Search.Circuit.Permitted.inputTarget (DLDS.Flow.Circuit.program l graph productionList)
-                (l.encode shape profiles fits index)
-                (target ^^
-                  !DLDS.Search.BinarySelector.binaryTest (DLDS.Flow.ProductionRows.kernel productionList) graph
-                      (DLDS.Search.Circuit.Permitted.certificate l.shapes[shape].graph l.shapes[shape].keys profiles)
-                      (Fin.cast ⋯ index))
+DLDS.ProofSearch.polynomial_resources : ∀ (fs : List Formula) (goal : Formula) (h K : ℕ),
+  List.length (DLDS.ProofSearch.GridSearch.binaryPrefixCircuit fs goal h K) ≤
+      4 * DLDS.ProofSearch.GridSearch.binaryResourcePolynomial fs.length h K + 1 ∧
+    (DLDS.ProofSearch.GridSearch.binaryPrefixProgram fs goal h K).wires ≤
+      h * (3 + 3 * K + 2 * fs.length) + DLDS.ProofSearch.GridSearch.binaryResourcePolynomial fs.length h K + 1
 ```
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/SelectorOracle.lean#L72)
-:::
-
-:::theorem "d-e0a723bbbb0f1ba7" (lean := "DLDS.Search.SelectorOracle.accepted_no_marked")
-Proposition 5.9 Readings and root checks
-
-`DLDS.Search.SelectorOracle.accepted_no_marked`
-
-```
- @DLDS.Search.SelectorOracle.accepted_no_marked : ∀ {productionList : DLDS.Flow.ProductionList} {d : Graph}
-  {c : DLDS.Flow.Certificate},
-  DLDS.Flow.Certificate.Accepted (DLDS.Flow.ProductionRows.kernel productionList) d c →
-    ∀ (i : ℕ), DLDS.Flow.Circuit.indexedFailure productionList d c i = false
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/SelectorOracle.lean#L32)
-:::
-
-:::theorem "d-42bf853be2634d11" (lean := "DLDS.Search.SelectorOracle.rejected_marked_density")
-Proposition 5.9 Readings and root checks
-
-`DLDS.Search.SelectorOracle.rejected_marked_density`
-
-```
- @DLDS.Search.SelectorOracle.rejected_marked_density : ∀ {productionList : DLDS.Flow.ProductionList} {d : Graph}
-  {c : DLDS.Flow.Certificate},
-  ¬DLDS.Flow.Certificate.Accepted (DLDS.Flow.ProductionRows.kernel productionList) d c →
-    2 ^ DLDS.Search.BinarySelector.selectorWidth d ≤
-      2 * (DLDS.Flow.Positions.positions d).length *
-        Fintype.card { i // DLDS.Flow.Circuit.indexedFailure productionList d c ↑i = true }
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/SelectorOracle.lean#L43)
-:::
-
-:::theorem "d-9aa1a83039168eb4" (lean := "DLDS.Search.ReadingSelectors.run_iff_yields")
-Proposition 5.10 The reading oracle
-
-`DLDS.Search.ReadingSelectors.run_iff_yields`
-
-```
- @DLDS.Search.ReadingSelectors.run_iff_yields : ∀ {productionList : DLDS.Flow.ProductionList} {d : Graph} {v : Vertex}
-  {r : DLDS.Flow.Routes.Route},
-  (∃ s, DLDS.Search.ReadingSelectors.run productionList d s = some (v, r)) ↔
-    ∃ k, DLDS.Flow.ReadingTrees.vertex k = v ∧ DLDS.Flow.ProductionReadings.Yields productionList d k r
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/ReadingSelectors.lean#L223)
-:::
-
-:::theorem "d-00aca436aa47ba9a" (lean := "DLDS.Search.SelectorRegister.valid_register_clear")
-Proposition 5.10 The reading oracle
-
-`DLDS.Search.SelectorRegister.valid_register_clear`
-
-```
- @DLDS.Search.SelectorRegister.valid_register_clear : ∀ {d : Graph},
-  DLDS.Flow.Valid d →
-    ∀ (h w : ℕ) (bits : DLDS.Search.Circuit.Bits),
-      DLDS.Search.SelectorRegister.markedRegister (DLDS.Flow.productions d) d h w bits = false
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/StructuredCombinedOracle.lean#L9)
-:::
-
-:::theorem "d-1a03df933b5dabf3" (lean := "DLDS.Search.SelectorRegister.invalid_iff_marked")
-Proposition 5.10 The reading oracle
-
-`DLDS.Search.SelectorRegister.invalid_iff_marked`
-
-```
- @DLDS.Search.SelectorRegister.invalid_iff_marked : ∀ {d : Graph} {w : ℕ},
-  DLDS.Flow.Domain d →
-    DLDS.Flow.UnitLevels d →
-      (∀ v ∈ d.NODES,
-          (Graph.neighborhood.outgoing v d).isEmpty = true →
-            ∃ s r, DLDS.Search.ReadingSelectors.run (DLDS.Flow.productions d) d s = some (v, r)) →
-        DLDS.Search.ReadingSelectors.indexBound (DLDS.Flow.productions d) ≤ 2 ^ w →
-          (¬DLDS.Flow.Valid d ↔
-            ∃ bits,
-              DLDS.Search.SelectorRegister.markedRegister (DLDS.Flow.productions d) d (DLDS.Flow.Routes.stdFuel d) w
-                  bits =
-                true)
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/StructuredCombinedOracle.lean#L13)
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/ProofSearch/GridSearch/BinaryResources.lean#L59)
 :::

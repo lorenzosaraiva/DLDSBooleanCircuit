@@ -11,7 +11,7 @@ set_option maxRecDepth 32768
 
 #doc (Manual) "Deduction graphs" =>
 
-The definitions and theorems are arranged by thesis chapter. The listings use the short name `Package` in the `DLDS` namespace.
+The definitions and theorems of the Lean development, arranged by chapter and section of the thesis. Each entry gives its reference in the thesis, its statement in Lean, the axioms it depends on and a link to its source. The Summary lists all entries, and the Dependency graph shows which entries use which.
 
 {include 0 Atlas.Chapter0}
 {include 0 Atlas.Chapter1}
@@ -19,10 +19,6 @@ The definitions and theorems are arranged by thesis chapter. The listings use th
 {include 0 Atlas.Chapter3}
 {include 0 Atlas.Chapter4}
 
-# Summary
-
 {blueprint_summary}
-
-# Dependency graph
 
 {blueprint_graph}
