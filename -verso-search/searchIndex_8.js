@@ -1,1 +1,0 @@
-window.docContents[8].resolve({"/Summary/#Deduction-graphs--Summary":{"contents":"","context":"Deduction graphs","header":"6. Summary","id":"/Summary/#Deduction-graphs--Summary"}});

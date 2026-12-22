@@ -1,1 +1,0 @@
-window.docContents[168].resolve({"/Dependency-graph/#Deduction-graphs--Dependency-graph":{"contents":"","context":"Deduction graphs","header":"7. Dependency graph","id":"/Dependency-graph/#Deduction-graphs--Dependency-graph"}});
