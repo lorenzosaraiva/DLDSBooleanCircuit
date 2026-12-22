@@ -5,6 +5,7 @@ import DLDS.Compression.ContractionScan.Driver
 import DLDS.Compression.ContractionScan.Independence
 import DLDS.Compression.ContractionScan.Sharing
 import DLDS.Instances.FiveVertices.PathAndTwoIsolates
+import DLDS.NonHamiltonicity.RulesAlone.Acceptance
 
 open Verso.Genre Verso.Genre.Manual Informal
 set_option maxRecDepth 32768
@@ -57,6 +58,80 @@ DLDS.Size.SharingFamily.compress_eq_compressRules : ∀ (k : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Sharing.lean#L126)
+:::
+
+:::theorem "d-1f15773b03711346" (lean := "DLDS.NonHamiltonicity.rules_accepted")
+Section 4.3
+
+`DLDS.NonHamiltonicity.rules_accepted`
+
+```
+DLDS.NonHamiltonicity.rules_accepted : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
+  [inst : DecidableRel g.edge],
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g →
+    ∃ t,
+      DLDS.NonHamiltonicity.generate? (DLDS.NonHamiltonicity.adjacency g) g.n = some t ∧
+        DLDS.Compression.accepted t (DLDS.Compression.compressRules t) = true
+```
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/RulesAlone/Acceptance.lean#L39)
+:::
+
+:::theorem "d-63049559e67dbc1c" (lean := "DLDS.NonHamiltonicity.schema_rules_accepted")
+Section 4.3
+
+`DLDS.NonHamiltonicity.schema_rules_accepted`
+
+```
+DLDS.NonHamiltonicity.schema_rules_accepted : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
+  [inst : DecidableRel g.edge],
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g →
+    have t := DLDS.NonHamiltonicity.schemaTree (DLDS.NonHamiltonicity.adjacency g) g.n;
+    DLDS.Compression.accepted t (DLDS.Compression.compressRules t) = true
+```
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/RulesAlone/Acceptance.lean#L47)
+:::
+
+:::theorem "d-d23653d1a7fcd69d" (lean := "DLDS.NonHamiltonicity.Covering.rules_accepted")
+Section 4.3
+
+`DLDS.NonHamiltonicity.Covering.rules_accepted`
+
+```
+DLDS.NonHamiltonicity.Covering.rules_accepted : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
+  [inst : DecidableRel g.edge],
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g →
+    have t := DLDS.NonHamiltonicity.Covering.naiveTree (DLDS.NonHamiltonicity.adjacency g) g.n;
+    DLDS.Compression.accepted t (DLDS.Compression.compressRules t) = true
+```
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/RulesAlone/Acceptance.lean#L54)
+:::
+
+:::theorem "d-a9fe1a590d4a3997" (lean := "DLDS.NonHamiltonicity.compress_eq_compressRules")
+Section 4.3
+
+`DLDS.NonHamiltonicity.compress_eq_compressRules`
+
+```
+DLDS.NonHamiltonicity.compress_eq_compressRules : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
+  [inst : DecidableRel g.edge],
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g →
+    ∀ (t : DLDS.NaturalDeduction.Tree),
+      DLDS.NonHamiltonicity.generate? (DLDS.NonHamiltonicity.adjacency g) g.n = some t →
+        DLDS.Compression.compress t = DLDS.Compression.compressRules t
+```
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/RulesAlone/Acceptance.lean#L61)
 :::
 
 :::theorem "d-9a0c2955a8ab2dab" (lean := "DLDS.Compression.compress_valid")

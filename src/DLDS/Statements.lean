@@ -39,6 +39,7 @@ import DLDS.NonHamiltonicity.GraphFormula.Size
 import DLDS.NonHamiltonicity.PositionalProof.Dimensions
 import DLDS.NonHamiltonicity.PositionalProof.MissingClosure
 import DLDS.NonHamiltonicity.PositionalProof.OrderWidth
+import DLDS.NonHamiltonicity.RulesAlone.Acceptance
 import DLDS.NonHamiltonicity.SchemaWitness.Counting
 import DLDS.NonHamiltonicity.SchemaWitness.FullTreeBounds
 import DLDS.NonHamiltonicity.SchemaWitness.GraphCertificates
@@ -323,6 +324,14 @@ import DLDS.Size.SharingFamily.PathMultiplicity
 #print axioms DLDS.Compression.compress_eq_compressRules_of_accepted
 #check @DLDS.Size.SharingFamily.compress_eq_compressRules
 #print axioms DLDS.Size.SharingFamily.compress_eq_compressRules
+#check @DLDS.NonHamiltonicity.rules_accepted
+#print axioms DLDS.NonHamiltonicity.rules_accepted
+#check @DLDS.NonHamiltonicity.schema_rules_accepted
+#print axioms DLDS.NonHamiltonicity.schema_rules_accepted
+#check @DLDS.NonHamiltonicity.Covering.rules_accepted
+#print axioms DLDS.NonHamiltonicity.Covering.rules_accepted
+#check @DLDS.NonHamiltonicity.compress_eq_compressRules
+#print axioms DLDS.NonHamiltonicity.compress_eq_compressRules
 #check @DLDS.Search.LocalTests.accepted_iff_all_tests
 #print axioms DLDS.Search.LocalTests.accepted_iff_all_tests
 #check @DLDS.Search.LocalTests.valid_iff_tests
