@@ -2393,6 +2393,33 @@ html[data-bp-style="bold"] .bp_wrapper div.proof_content {
 .bp_inline_preview_panel[data-bp-preview-mode="hover"] .bp_inline_preview_panel_close {
   display: none;
 }
+</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+main .bp_content pre, main .bp_code_panel pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* The first line of each result already carries its thesis reference. */
+.bp_heading:has(> .bp_heading_title_row_statement), .bp_code_summary_label {
+  display: none;
+}
+
+/* Keep displayed formulas within the result on narrow screens. */
+.bp_content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 </style><style>.bp_summary {
   margin-top: 1rem;
 }
@@ -3728,21 +3755,6 @@ html[data-bp-style="bold"] .bp_graph_legend_swatch {
     right: 0;
     width: auto;
   }
-}
-</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
-  min-width: 0;
-  box-sizing: border-box;
-}
-.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-main .bp_content pre, main .bp_code_panel pre {
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  overflow-wrap: normal;
 }
 </style><script>
       (function () {
@@ -6572,6 +6584,37 @@ window.onload = () => {
   };
 })();</script>
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    const resolvePrelude = (node) => {
+        const table =
+            window.bpTexPreludeTable && typeof window.bpTexPreludeTable === "object"
+                ? window.bpTexPreludeTable
+                : {};
+        const preludeId = (node.getAttribute("data-bp-tex-prelude-id") || "").trim();
+        if (preludeId && typeof table[preludeId] === "string") {
+            return table[preludeId].trim();
+        }
+        const fallback = (node.getAttribute("data-bp-tex-prelude") || "").trim();
+        return fallback;
+    };
+    const renderMath = (node, displayMode) => {
+        const tex = node.textContent || "";
+        const prelude = resolvePrelude(node);
+        const renderInput = prelude ? `${prelude}\n${tex}` : tex;
+        katex.render(renderInput, node, { throwOnError: false, displayMode });
+        node.setAttribute("data-bp-math-rendered", "1");
+    };
+    for (const m of document.querySelectorAll(".bp_math.inline")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, false);
+    }
+    for (const m of document.querySelectorAll(".bp_math.display")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, true);
+    }
+});
+</script>
+    <script>
       (function () {
   function openFromHash() {
     if (!window.location.hash) return;
@@ -6590,6 +6633,8 @@ window.onload = () => {
   }
   window.addEventListener("hashchange", openFromHash);
 })();</script>
+    <script>
+      window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script>
     <script>
       (function () {
   function bindSummaryPreview(root) {
@@ -6896,16 +6941,18 @@ window.onload = () => {
           <section>
             <h1>
               Flow<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=Deduction-graphs--Validity-and-its-three-views--Flow" title="Permalink">🔗</a></span></h1>
-            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«d-4ccfe98f6217051c»" id="--informal-preview-_FLQQ_d-4ccfe98f6217051c_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«Definition 3.5. Well-formed structure»" id="--informal-preview-_FLQQ_Definition-3___5___-Well-formed-structure_FLQQ_--statement">
               <div class="bp_heading bp_kind_definition_heading definition_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«d-4ccfe98f6217051c»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">1.1</span></div>
+                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«Definition 3.5. Well-formed structure»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">1.1</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-4ccfe98f6217051c»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 3.5. Well-formed structure»" tabindex="0" role="button" aria-label="Lean declarations (all present: 2/2)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 2/2)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EDomain" data-bp-preview-title="DLDS.Flow.Domain" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Domain"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_d-4ccfe98f6217051c_FLQQ_-DLDS___Flow___Domain"><code>DLDS.Flow.Domain</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EDomain" data-bp-preview-title="DLDS.Flow.Domain" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Domain"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_Definition-3___5___-Well-formed-structure_FLQQ_-DLDS___Flow___Domain"><code>DLDS.Flow.Domain</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EUnitLevels" data-bp-preview-title="DLDS.Flow.UnitLevels" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.UnitLevels"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_Definition-3___5___-Well-formed-structure_FLQQ_-DLDS___Flow___UnitLevels"><code>DLDS.Flow.UnitLevels</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6917,7 +6964,9 @@ window.onload = () => {
                 </div>
               <div class="bp_content bp_kind_definition_content definition_thmcontent">
                 <p>
-                  Definition 3.5 Well-formed structure</p>
+                  <strong>Definition 3.5. Well-formed structure</strong></p>
+                <p>
+                  A DLDS is <em>well formed</em> when every deduction edge joins listed vertices and goes down exactly one level, and every vertex that has both an incoming and an outgoing deduction edge has one of three shapes: two of its premises form the major and minor premise of an elimination; or it has exactly one incoming edge, which supplies the consequent of its implication; or it has at least two incoming edges, all of which supply that consequent. A vertex marked as a hypothesis may have any of the three shapes. These conditions are decidable by inspecting the graph and involve no route and no production.</p>
                 <p>
                   <code>DLDS.Flow.Domain</code></p>
                 <pre>DLDS.Flow.Domain : Graph → Prop
@@ -6925,14 +6974,23 @@ window.onload = () => {
                   Axioms: <code>propext</code>.</p>
                 <p>
                   <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/Receiver/CombinedChecks/Views.lean#L14">Lean source</a></p>
+                <p>
+                  <code>DLDS.Flow.UnitLevels</code></p>
+                <pre>DLDS.Flow.UnitLevels : Graph → Prop
+</pre><p>
+                  Axioms: none.</p>
+                <p>
+                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Graph/DLDS.lean#L544">Lean source</a></p>
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-4ccfe98f6217051c»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 2/2)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 3.5. Well-formed structure»" tabindex="0" role="button" aria-label="Lean declarations (all present: 2/2)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 2 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">2 definitions</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EDomain" data-bp-preview-title="DLDS.Flow.Domain" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Domain"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_d-4ccfe98f6217051c_FLQQ_-DLDS___Flow___Domain"><code>DLDS.Flow.Domain</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EDomain" data-bp-preview-title="DLDS.Flow.Domain" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Domain"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_Definition-3___5___-Well-formed-structure_FLQQ_-DLDS___Flow___Domain"><code>DLDS.Flow.Domain</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EUnitLevels" data-bp-preview-title="DLDS.Flow.UnitLevels" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.UnitLevels"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_Definition-3___5___-Well-formed-structure_FLQQ_-DLDS___Flow___UnitLevels"><code>DLDS.Flow.UnitLevels</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6941,7 +6999,7 @@ window.onload = () => {
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-4ccfe98f6217051c_FLQQ_-DLDS___Flow___Domain">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Definition-3___5___-Well-formed-structure_FLQQ_-DLDS___Flow___Domain">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl def" data-decl="DLDS.Flow.Domain" data-kind="def">
                         <div class="bp_external_decl_signature_wrap">
@@ -6961,63 +7019,16 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                     <div class="bp_external_decl_meta bp_external_decl_rendered_meta">
                       <span class="bp_external_status_badge bp_external_decl_footer_status bp_external_decl_ok">complete</span></div>
                     </li>
-                  </ul>
-                </details></div>
-            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«d-4f6172f76c1ed83b»" id="--informal-preview-_FLQQ_d-4f6172f76c1ed83b_FLQQ_--statement">
-              <div class="bp_heading bp_kind_definition_heading definition_thmheading">
-                <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«d-4f6172f76c1ed83b»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">1.2</span></div>
-                <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-4f6172f76c1ed83b»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EUnitLevels" data-bp-preview-title="DLDS.Flow.UnitLevels" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.UnitLevels"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_d-4f6172f76c1ed83b_FLQQ_-DLDS___Flow___UnitLevels"><code>DLDS.Flow.UnitLevels</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span><span class="bp_extra_slot bp_extra_slot_used_by"><span class="bp_used_by_chip bp_used_by_chip_empty" title="No reverse dependencies">used by 0</span></span></div>
-                </div>
-              <div class="bp_content bp_kind_definition_content definition_thmcontent">
-                <p>
-                  Definition 3.5 Well-formed structure</p>
-                <p>
-                  <code>DLDS.Flow.UnitLevels</code></p>
-                <pre>DLDS.Flow.UnitLevels : Graph → Prop
-</pre><p>
-                  Axioms: none.</p>
-                <p>
-                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Graph/DLDS.lean#L544">Lean source</a></p>
-                </div>
-              </div>
-            <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-4f6172f76c1ed83b»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EUnitLevels" data-bp-preview-title="DLDS.Flow.UnitLevels" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.UnitLevels"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_d-4f6172f76c1ed83b_FLQQ_-DLDS___Flow___UnitLevels"><code>DLDS.Flow.UnitLevels</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-4f6172f76c1ed83b_FLQQ_-DLDS___Flow___UnitLevels">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Definition-3___5___-Well-formed-structure_FLQQ_-DLDS___Flow___UnitLevels">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl def" data-decl="DLDS.Flow.UnitLevels" data-kind="def">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.UnitLevels</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.796">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.UnitLevels</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.6">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
 
 Every proposition is propositionally equal to either `True` or `False`. </code></span></span></pre></div>
                           <div class="narrow-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.UnitLevels</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.796">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.UnitLevels</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.6">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
 
 Every proposition is propositionally equal to either `True` or `False`. </code></span></span></pre></div>
                           </div>
@@ -7030,16 +7041,16 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                     </li>
                   </ul>
                 </details></div>
-            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«d-1ed6f53e3074977b»" id="--informal-preview-_FLQQ_d-1ed6f53e3074977b_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«Definition 3.6. Validity»" id="--informal-preview-_FLQQ_Definition-3___6___-Validity_FLQQ_--statement">
               <div class="bp_heading bp_kind_definition_heading definition_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«d-1ed6f53e3074977b»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">1.3</span></div>
+                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«Definition 3.6. Validity»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">1.2</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-1ed6f53e3074977b»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 3.6. Validity»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EValid" data-bp-preview-title="DLDS.Flow.Valid" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Valid"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_d-1ed6f53e3074977b_FLQQ_-DLDS___Flow___Valid"><code>DLDS.Flow.Valid</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EValid" data-bp-preview-title="DLDS.Flow.Valid" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Valid"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_Definition-3___6___-Validity_FLQQ_-DLDS___Flow___Valid"><code>DLDS.Flow.Valid</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7051,7 +7062,9 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                 </div>
               <div class="bp_content bp_kind_definition_content definition_thmcontent">
                 <p>
-                  Definition 3.6 Validity</p>
+                  <strong>Definition 3.6. Validity</strong></p>
+                <p>
+                  A DLDS <code class="bp_math inline">d</code> is <em>valid</em>, written <code class="bp_math inline">\mathrm{Flow}(d)</code>, when it is well formed and, at every root <code class="bp_math inline">r</code> of <code class="bp_math inline">d</code>, the set <code class="bp_math inline">\mathrm{Flow}(d,r)</code> is nonempty and every route in it is closed.</p>
                 <p>
                   <code>DLDS.Flow.Valid</code></p>
                 <pre>DLDS.Flow.Valid : Graph → Prop
@@ -7062,11 +7075,11 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.3</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-1ed6f53e3074977b»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 3.6. Validity»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EValid" data-bp-preview-title="DLDS.Flow.Valid" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Valid"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_d-1ed6f53e3074977b_FLQQ_-DLDS___Flow___Valid"><code>DLDS.Flow.Valid</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EValid" data-bp-preview-title="DLDS.Flow.Valid" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Valid"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_Definition-3___6___-Validity_FLQQ_-DLDS___Flow___Valid"><code>DLDS.Flow.Valid</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7075,16 +7088,16 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-1ed6f53e3074977b_FLQQ_-DLDS___Flow___Valid">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Definition-3___6___-Validity_FLQQ_-DLDS___Flow___Valid">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl def" data-decl="DLDS.Flow.Valid" data-kind="def">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.Valid</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1537">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.Valid</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1647">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
 
 Every proposition is propositionally equal to either `True` or `False`. </code></span></span></pre></div>
                           <div class="narrow-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.Valid</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1537">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.Valid</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1647">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
 
 Every proposition is propositionally equal to either `True` or `False`. </code></span></span></pre></div>
                           </div>
@@ -7097,16 +7110,16 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                     </li>
                   </ul>
                 </details></div>
-            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«d-b6507cad7e7689fc»" id="--informal-preview-_FLQQ_d-b6507cad7e7689fc_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«Section 3.3»" id="--informal-preview-_FLQQ_Section-3___3_FLQQ_--statement">
               <div class="bp_heading bp_kind_definition_heading definition_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«d-b6507cad7e7689fc»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">1.4</span></div>
+                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«Section 3.3»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">1.3</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-b6507cad7e7689fc»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Section 3.3»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EValidWith" data-bp-preview-title="DLDS.Flow.ValidWith" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.ValidWith"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_d-b6507cad7e7689fc_FLQQ_-DLDS___Flow___ValidWith"><code>DLDS.Flow.ValidWith</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EValidWith" data-bp-preview-title="DLDS.Flow.ValidWith" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.ValidWith"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_Section-3___3_FLQQ_-DLDS___Flow___ValidWith"><code>DLDS.Flow.ValidWith</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7118,7 +7131,9 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                 </div>
               <div class="bp_content bp_kind_definition_content definition_thmcontent">
                 <p>
-                  Section 3.3</p>
+                  <strong>Section 3.3</strong></p>
+                <p>
+                  In Lean, Flow is defined for an arbitrary list of productions, and <code class="bp_math inline">\mathrm{Flow}(d)</code> is its value at the productions of <code class="bp_math inline">d</code>; the statements that are proved for every list are used at that one.</p>
                 <p>
                   <code>DLDS.Flow.ValidWith</code></p>
                 <pre>DLDS.Flow.ValidWith : DLDS.Flow.ProductionList → Graph → Prop
@@ -7129,11 +7144,11 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.4</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-b6507cad7e7689fc»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.3</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Section 3.3»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EValidWith" data-bp-preview-title="DLDS.Flow.ValidWith" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.ValidWith"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_d-b6507cad7e7689fc_FLQQ_-DLDS___Flow___ValidWith"><code>DLDS.Flow.ValidWith</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002EValidWith" data-bp-preview-title="DLDS.Flow.ValidWith" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.ValidWith"><a href="Validity-and-its-three-views/Flow/#--informal-external-decl-_FLQQ_Section-3___3_FLQQ_-DLDS___Flow___ValidWith"><code>DLDS.Flow.ValidWith</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7142,20 +7157,20 @@ Every proposition is propositionally equal to either `True` or `False`. </code><
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-b6507cad7e7689fc_FLQQ_-DLDS___Flow___ValidWith">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Section-3___3_FLQQ_-DLDS___Flow___ValidWith">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl def" data-decl="DLDS.Flow.ValidWith" data-kind="def">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.ValidWith</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2409">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.ProductionList">DLDS.Flow.ProductionList<span class="hover-info"><code>DLDS.Flow.ProductionList : Type</code><span class="sep"></span><code class="docstring">The production list used to determine the flow rules for a graph. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2410">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.ValidWith</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.3138">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.ProductionList">DLDS.Flow.ProductionList<span class="hover-info"><code>DLDS.Flow.ProductionList : Type</code><span class="sep"></span><code class="docstring">The production list used to determine the flow rules for a graph. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.3139">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
 
 Every proposition is propositionally equal to either `True` or `False`. </code></span></span></pre></div>
                           <div class="narrow-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Flow.ValidWith</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2409">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.3138">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
     </span><span class="const token" data-binding="const-DLDS.Flow.ProductionList">DLDS.Flow.ProductionList<span class="hover-info"><code>DLDS.Flow.ProductionList : Type</code><span class="sep"></span><code class="docstring">The production list used to determine the flow rules for a graph. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2410">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.3139">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138">Prop<span class="hover-info"><code class="docstring">The universe of propositions. `Prop ≡ Sort 0`.
 
 Every proposition is propositionally equal to either `True` or `False`. </code></span></span></pre></div>
                           </div>

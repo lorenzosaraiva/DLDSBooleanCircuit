@@ -2393,6 +2393,33 @@ html[data-bp-style="bold"] .bp_wrapper div.proof_content {
 .bp_inline_preview_panel[data-bp-preview-mode="hover"] .bp_inline_preview_panel_close {
   display: none;
 }
+</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+main .bp_content pre, main .bp_code_panel pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* The first line of each result already carries its thesis reference. */
+.bp_heading:has(> .bp_heading_title_row_statement), .bp_code_summary_label {
+  display: none;
+}
+
+/* Keep displayed formulas within the result on narrow screens. */
+.bp_content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 </style><style>.bp_summary {
   margin-top: 1rem;
 }
@@ -3728,21 +3755,6 @@ html[data-bp-style="bold"] .bp_graph_legend_swatch {
     right: 0;
     width: auto;
   }
-}
-</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
-  min-width: 0;
-  box-sizing: border-box;
-}
-.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-main .bp_content pre, main .bp_code_panel pre {
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  overflow-wrap: normal;
 }
 </style><script>
       (function () {
@@ -6572,6 +6584,37 @@ window.onload = () => {
   };
 })();</script>
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    const resolvePrelude = (node) => {
+        const table =
+            window.bpTexPreludeTable && typeof window.bpTexPreludeTable === "object"
+                ? window.bpTexPreludeTable
+                : {};
+        const preludeId = (node.getAttribute("data-bp-tex-prelude-id") || "").trim();
+        if (preludeId && typeof table[preludeId] === "string") {
+            return table[preludeId].trim();
+        }
+        const fallback = (node.getAttribute("data-bp-tex-prelude") || "").trim();
+        return fallback;
+    };
+    const renderMath = (node, displayMode) => {
+        const tex = node.textContent || "";
+        const prelude = resolvePrelude(node);
+        const renderInput = prelude ? `${prelude}\n${tex}` : tex;
+        katex.render(renderInput, node, { throwOnError: false, displayMode });
+        node.setAttribute("data-bp-math-rendered", "1");
+    };
+    for (const m of document.querySelectorAll(".bp_math.inline")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, false);
+    }
+    for (const m of document.querySelectorAll(".bp_math.display")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, true);
+    }
+});
+</script>
+    <script>
       (function () {
   function openFromHash() {
     if (!window.location.hash) return;
@@ -6590,6 +6633,8 @@ window.onload = () => {
   }
   window.addEventListener("hashchange", openFromHash);
 })();</script>
+    <script>
+      window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script>
     <script>
       (function () {
   function bindSummaryPreview(root) {
@@ -6896,16 +6941,16 @@ window.onload = () => {
           <section>
             <h1>
               The generated proof<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=Deduction-graphs--Non-Hamiltonicity--The-generated-proof" title="Permalink">🔗</a></span></h1>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-8ee5c629c189619b»" id="--informal-preview-_FLQQ_d-8ee5c629c189619b_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«Theorem 7.3. The generator is correct»" id="--informal-preview-_FLQQ_Theorem-7___3___-The-generator-is-correct_FLQQ_--statement">
               <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-8ee5c629c189619b»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">5.1</span></div>
+                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«Theorem 7.3. The generator is correct»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">5.1</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-8ee5c629c189619b»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 7.3. The generator is correct»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Egenerated-005Fproof-005Fiff" data-bp-preview-title="DLDS.NonHamiltonicity.generated_proof_iff" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.generated_proof_iff"><a href="Non-Hamiltonicity/The-generated-proof/#--informal-external-decl-_FLQQ_d-8ee5c629c189619b_FLQQ_-DLDS___NonHamiltonicity___generated_proof_iff"><code>DLDS.NonHamiltonicity.generated_proof_iff</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Egenerated-005Fproof-005Fiff" data-bp-preview-title="DLDS.NonHamiltonicity.generated_proof_iff" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.generated_proof_iff"><a href="Non-Hamiltonicity/The-generated-proof/#--informal-external-decl-_FLQQ_Theorem-7___3___-The-generator-is-correct_FLQQ_-DLDS___NonHamiltonicity___generated_proof_iff"><code>DLDS.NonHamiltonicity.generated_proof_iff</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6917,7 +6962,9 @@ window.onload = () => {
                 </div>
               <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
                 <p>
-                  Theorem 7.3 The generator is correct</p>
+                  <strong>Theorem 7.3. The generator is correct</strong></p>
+                <p>
+                  For every graph <code class="bp_math inline">G</code>, the generator returns a well-formed closed proof, whose hypotheses pass the check that they are hypotheses of <code class="bp_math inline">\alpha_G</code>, if and only if <code class="bp_math inline">G</code> has no Hamiltonian cycle.</p>
                 <p>
                   <code>DLDS.NonHamiltonicity.generated_proof_iff</code></p>
                 <pre>DLDS.NonHamiltonicity.generated_proof_iff : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph)
@@ -6950,11 +6997,11 @@ window.onload = () => {
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">5.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-8ee5c629c189619b»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">5.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 7.3. The generator is correct»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Egenerated-005Fproof-005Fiff" data-bp-preview-title="DLDS.NonHamiltonicity.generated_proof_iff" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.generated_proof_iff"><a href="Non-Hamiltonicity/The-generated-proof/#--informal-external-decl-_FLQQ_d-8ee5c629c189619b_FLQQ_-DLDS___NonHamiltonicity___generated_proof_iff"><code>DLDS.NonHamiltonicity.generated_proof_iff</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Egenerated-005Fproof-005Fiff" data-bp-preview-title="DLDS.NonHamiltonicity.generated_proof_iff" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.generated_proof_iff"><a href="Non-Hamiltonicity/The-generated-proof/#--informal-external-decl-_FLQQ_Theorem-7___3___-The-generator-is-correct_FLQQ_-DLDS___NonHamiltonicity___generated_proof_iff"><code>DLDS.NonHamiltonicity.generated_proof_iff</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6963,7 +7010,7 @@ window.onload = () => {
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-8ee5c629c189619b_FLQQ_-DLDS___NonHamiltonicity___generated_proof_iff">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Theorem-7___3___-The-generator-is-correct_FLQQ_-DLDS___NonHamiltonicity___generated_proof_iff">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.NonHamiltonicity.generated_proof_iff" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
@@ -7665,16 +7712,16 @@ Conventions for notations in identifiers:
                     </li>
                   </ul>
                 </details></div>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-1c1f906e70914abb»" id="--informal-preview-_FLQQ_d-1c1f906e70914abb_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«Theorem 7.4. Dimensions of the generated proof»" id="--informal-preview-_FLQQ_Theorem-7___4___-Dimensions-of-the-generated-proof_FLQQ_--statement">
               <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-1c1f906e70914abb»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">5.2</span></div>
+                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«Theorem 7.4. Dimensions of the generated proof»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">5.2</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-1c1f906e70914abb»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 7.4. Dimensions of the generated proof»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Edimensions" data-bp-preview-title="DLDS.NonHamiltonicity.dimensions" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.dimensions"><a href="Non-Hamiltonicity/The-generated-proof/#--informal-external-decl-_FLQQ_d-1c1f906e70914abb_FLQQ_-DLDS___NonHamiltonicity___dimensions"><code>DLDS.NonHamiltonicity.dimensions</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Edimensions" data-bp-preview-title="DLDS.NonHamiltonicity.dimensions" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.dimensions"><a href="Non-Hamiltonicity/The-generated-proof/#--informal-external-decl-_FLQQ_Theorem-7___4___-Dimensions-of-the-generated-proof_FLQQ_-DLDS___NonHamiltonicity___dimensions"><code>DLDS.NonHamiltonicity.dimensions</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7686,7 +7733,9 @@ Conventions for notations in identifiers:
                 </div>
               <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
                 <p>
-                  Theorem 7.4 Dimensions of the generated proof</p>
+                  <strong>Theorem 7.4. Dimensions of the generated proof</strong></p>
+                <p>
+                  For every graph on <code class="bp_math inline">n</code> vertices, the generated proof has at most <code class="bp_math inline">14(n+2)^{4}</code> distinct formulas and height at most <code class="bp_math inline">7(n+2)^{4}+(n+3)^{2}+4</code>.</p>
                 <p>
                   <code>DLDS.NonHamiltonicity.dimensions</code></p>
                 <pre>DLDS.NonHamiltonicity.dimensions : ∀ (edge : ℕ → ℕ → Bool) (n : ℕ),
@@ -7699,11 +7748,11 @@ Conventions for notations in identifiers:
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">5.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-1c1f906e70914abb»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">5.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 7.4. Dimensions of the generated proof»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Edimensions" data-bp-preview-title="DLDS.NonHamiltonicity.dimensions" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.dimensions"><a href="Non-Hamiltonicity/The-generated-proof/#--informal-external-decl-_FLQQ_d-1c1f906e70914abb_FLQQ_-DLDS___NonHamiltonicity___dimensions"><code>DLDS.NonHamiltonicity.dimensions</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Edimensions" data-bp-preview-title="DLDS.NonHamiltonicity.dimensions" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.dimensions"><a href="Non-Hamiltonicity/The-generated-proof/#--informal-external-decl-_FLQQ_Theorem-7___4___-Dimensions-of-the-generated-proof_FLQQ_-DLDS___NonHamiltonicity___dimensions"><code>DLDS.NonHamiltonicity.dimensions</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7712,12 +7761,12 @@ Conventions for notations in identifiers:
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-1c1f906e70914abb_FLQQ_-DLDS___NonHamiltonicity___dimensions">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Theorem-7___4___-Dimensions-of-the-generated-proof_FLQQ_-DLDS___NonHamiltonicity___dimensions">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.NonHamiltonicity.dimensions" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.NonHamiltonicity.dimensions</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.953">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.NonHamiltonicity.dimensions</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1354">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
 
 This type is special-cased by both the kernel and the compiler, and overridden with an efficient
 implementation. Both use a fast arbitrary-precision arithmetic library (usually
@@ -7733,14 +7782,14 @@ Logically speaking, this is equivalent to `Prop` (the type of propositions). The
 public important for programming: both propositions and their proofs are erased in the code generator,
 while `Bool` corresponds to the Boolean type in most programming languages and carries precisely one
 bit of run-time information.
-</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
+</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
 
 This type is special-cased by both the kernel and the compiler, and overridden with an efficient
 implementation. Both use a fast arbitrary-precision arithmetic library (usually
 [GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.
 </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.CoherentQuotient.vocabulary">DLDS.Compression.CoherentQuotient.vocabulary<span class="hover-info"><code>DLDS.Compression.CoherentQuotient.vocabulary (t : DLDS.NaturalDeduction.Tree) : Finset Formula</code></span></span><span class="inter-text">
-          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.tree">DLDS.NonHamiltonicity.tree<span class="hover-info"><code>DLDS.NonHamiltonicity.tree (edge : ℕ → ℕ → Bool) (n : ℕ) : DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.953">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Finset.card">card<span class="hover-info"><code>Finset.card.{u_1} {α : Type u_1} (s : Finset α) : ℕ</code><span class="sep"></span><code class="docstring">`s.card` is the number of elements of `s`, aka its cardinality.
+          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.tree">DLDS.NonHamiltonicity.tree<span class="hover-info"><code>DLDS.NonHamiltonicity.tree (edge : ℕ → ℕ → Bool) (n : ℕ) : DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1354">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Finset.card">card<span class="hover-info"><code>Finset.card.{u_1} {α : Type u_1} (s : Finset α) : ℕ</code><span class="sep"></span><code class="docstring">`s.card` is the number of elements of `s`, aka its cardinality.
 
 The notation `#s` can be accessed in the `Finset` locale. </code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le">≤<span class="hover-info"><code>LE.le.{u} {α : Type u} [self : LE α] : α → α → Prop</code><span class="sep"></span><code class="docstring">The less-equal relation: `x ≤ y` 
 
@@ -7759,7 +7808,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7784,7 +7833,7 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-    </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.tree">DLDS.NonHamiltonicity.tree<span class="hover-info"><code>DLDS.NonHamiltonicity.tree (edge : ℕ → ℕ → Bool) (n : ℕ) : DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.953">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree.height">height<span class="hover-info"><code>DLDS.NaturalDeduction.Tree.height : DLDS.NaturalDeduction.Tree → ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le">≤<span class="hover-info"><code>LE.le.{u} {α : Type u} [self : LE α] : α → α → Prop</code><span class="sep"></span><code class="docstring">The less-equal relation: `x ≤ y` 
+    </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.tree">DLDS.NonHamiltonicity.tree<span class="hover-info"><code>DLDS.NonHamiltonicity.tree (edge : ℕ → ℕ → Bool) (n : ℕ) : DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1354">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree.height">height<span class="hover-info"><code>DLDS.NaturalDeduction.Tree.height : DLDS.NaturalDeduction.Tree → ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le">≤<span class="hover-info"><code>LE.le.{u} {α : Type u} [self : LE α] : α → α → Prop</code><span class="sep"></span><code class="docstring">The less-equal relation: `x ≤ y` 
 
 Conventions for notations in identifiers:
 
@@ -7801,7 +7850,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7826,7 +7875,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7849,7 +7898,7 @@ Conventions for notations in identifiers:
  * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">4</span></pre></div>
                           <div class="narrow-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.NonHamiltonicity.dimensions</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.953">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1354">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
 
 This type is special-cased by both the kernel and the compiler, and overridden with an efficient
 implementation. Both use a fast arbitrary-precision arithmetic library (usually
@@ -7865,15 +7914,15 @@ Logically speaking, this is equivalent to `Prop` (the type of propositions). The
 public important for programming: both propositions and their proofs are erased in the code generator,
 while `Bool` corresponds to the Boolean type in most programming languages and carries precisely one
 bit of run-time information.
-</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
+</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
 
 This type is special-cased by both the kernel and the compiler, and overridden with an efficient
 implementation. Both use a fast arbitrary-precision arithmetic library (usually
 [GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.
 </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.CoherentQuotient.vocabulary">DLDS.Compression.CoherentQuotient.vocabulary<span class="hover-info"><code>DLDS.Compression.CoherentQuotient.vocabulary (t : DLDS.NaturalDeduction.Tree) : Finset Formula</code></span></span><span class="inter-text">
-          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.tree">DLDS.NonHamiltonicity.tree<span class="hover-info"><code>DLDS.NonHamiltonicity.tree (edge : ℕ → ℕ → Bool) (n : ℕ) : DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.953">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text">
-            </span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Finset.card">card<span class="hover-info"><code>Finset.card.{u_1} {α : Type u_1} (s : Finset α) : ℕ</code><span class="sep"></span><code class="docstring">`s.card` is the number of elements of `s`, aka its cardinality.
+          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.tree">DLDS.NonHamiltonicity.tree<span class="hover-info"><code>DLDS.NonHamiltonicity.tree (edge : ℕ → ℕ → Bool) (n : ℕ) : DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1354">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text">
+            </span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Finset.card">card<span class="hover-info"><code>Finset.card.{u_1} {α : Type u_1} (s : Finset α) : ℕ</code><span class="sep"></span><code class="docstring">`s.card` is the number of elements of `s`, aka its cardinality.
 
 The notation `#s` can be accessed in the `Finset` locale. </code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le">≤<span class="hover-info"><code>LE.le.{u} {α : Type u} [self : LE α] : α → α → Prop</code><span class="sep"></span><code class="docstring">The less-equal relation: `x ≤ y` 
 
@@ -7892,7 +7941,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7917,8 +7966,8 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-    </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.tree">DLDS.NonHamiltonicity.tree<span class="hover-info"><code>DLDS.NonHamiltonicity.tree (edge : ℕ → ℕ → Bool) (n : ℕ) : DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.953">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text">
-          </span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree.height">height<span class="hover-info"><code>DLDS.NaturalDeduction.Tree.height : DLDS.NaturalDeduction.Tree → ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le">≤<span class="hover-info"><code>LE.le.{u} {α : Type u} [self : LE α] : α → α → Prop</code><span class="sep"></span><code class="docstring">The less-equal relation: `x ≤ y` 
+    </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.tree">DLDS.NonHamiltonicity.tree<span class="hover-info"><code>DLDS.NonHamiltonicity.tree (edge : ℕ → ℕ → Bool) (n : ℕ) : DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1354">edge<span class="hover-info"><code>ℕ → ℕ → Bool</code></span></span><span class="inter-text">
+          </span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree.height">height<span class="hover-info"><code>DLDS.NaturalDeduction.Tree.height : DLDS.NaturalDeduction.Tree → ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le">≤<span class="hover-info"><code>LE.le.{u} {α : Type u} [self : LE α] : α → α → Prop</code><span class="sep"></span><code class="docstring">The less-equal relation: `x ≤ y` 
 
 Conventions for notations in identifiers:
 
@@ -7935,7 +7984,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7960,7 +8009,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.954">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.1355">n<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:

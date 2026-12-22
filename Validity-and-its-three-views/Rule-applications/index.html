@@ -2393,6 +2393,33 @@ html[data-bp-style="bold"] .bp_wrapper div.proof_content {
 .bp_inline_preview_panel[data-bp-preview-mode="hover"] .bp_inline_preview_panel_close {
   display: none;
 }
+</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+main .bp_content pre, main .bp_code_panel pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* The first line of each result already carries its thesis reference. */
+.bp_heading:has(> .bp_heading_title_row_statement), .bp_code_summary_label {
+  display: none;
+}
+
+/* Keep displayed formulas within the result on narrow screens. */
+.bp_content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 </style><style>.bp_summary {
   margin-top: 1rem;
 }
@@ -3728,21 +3755,6 @@ html[data-bp-style="bold"] .bp_graph_legend_swatch {
     right: 0;
     width: auto;
   }
-}
-</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
-  min-width: 0;
-  box-sizing: border-box;
-}
-.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-main .bp_content pre, main .bp_code_panel pre {
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  overflow-wrap: normal;
 }
 </style><script>
       (function () {
@@ -6572,6 +6584,37 @@ window.onload = () => {
   };
 })();</script>
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    const resolvePrelude = (node) => {
+        const table =
+            window.bpTexPreludeTable && typeof window.bpTexPreludeTable === "object"
+                ? window.bpTexPreludeTable
+                : {};
+        const preludeId = (node.getAttribute("data-bp-tex-prelude-id") || "").trim();
+        if (preludeId && typeof table[preludeId] === "string") {
+            return table[preludeId].trim();
+        }
+        const fallback = (node.getAttribute("data-bp-tex-prelude") || "").trim();
+        return fallback;
+    };
+    const renderMath = (node, displayMode) => {
+        const tex = node.textContent || "";
+        const prelude = resolvePrelude(node);
+        const renderInput = prelude ? `${prelude}\n${tex}` : tex;
+        katex.render(renderInput, node, { throwOnError: false, displayMode });
+        node.setAttribute("data-bp-math-rendered", "1");
+    };
+    for (const m of document.querySelectorAll(".bp_math.inline")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, false);
+    }
+    for (const m of document.querySelectorAll(".bp_math.display")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, true);
+    }
+});
+</script>
+    <script>
       (function () {
   function openFromHash() {
     if (!window.location.hash) return;
@@ -6590,6 +6633,8 @@ window.onload = () => {
   }
   window.addEventListener("hashchange", openFromHash);
 })();</script>
+    <script>
+      window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script>
     <script>
       (function () {
   function bindSummaryPreview(root) {
@@ -6896,16 +6941,16 @@ window.onload = () => {
           <section>
             <h1>
               Rule applications<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=Deduction-graphs--Validity-and-its-three-views--Rule-applications" title="Permalink">🔗</a></span></h1>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-94f45747e6fb48f1»" id="--informal-preview-_FLQQ_d-94f45747e6fb48f1_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«Definition 3.3. Productions of a DLDS»" id="--informal-preview-_FLQQ_Definition-3___3___-Productions-of-a-DLDS_FLQQ_--statement">
               <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-94f45747e6fb48f1»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">1.1</span></div>
+                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«Definition 3.3. Productions of a DLDS»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">1.1</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-94f45747e6fb48f1»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 3.3. Productions of a DLDS»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Eproductions-005Fauthorized" data-bp-preview-title="DLDS.Flow.productions_authorized" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.productions_authorized"><a href="Validity-and-its-three-views/Rule-applications/#--informal-external-decl-_FLQQ_d-94f45747e6fb48f1_FLQQ_-DLDS___Flow___productions_authorized"><code>DLDS.Flow.productions_authorized</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Eproductions-005Fauthorized" data-bp-preview-title="DLDS.Flow.productions_authorized" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.productions_authorized"><a href="Validity-and-its-three-views/Rule-applications/#--informal-external-decl-_FLQQ_Definition-3___3___-Productions-of-a-DLDS_FLQQ_-DLDS___Flow___productions_authorized"><code>DLDS.Flow.productions_authorized</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6917,7 +6962,41 @@ window.onload = () => {
                 </div>
               <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
                 <p>
-                  Definition 3.3 Productions of a DLDS</p>
+                  <strong>Definition 3.3. Productions of a DLDS</strong></p>
+                <p>
+                  A production at <code class="bp_math inline">v</code> is <em>supported</em> by <code class="bp_math inline">d</code> when its kind fits the vertex,</p>
+                <p>
+                  each of its uses is a deduction edge of <code class="bp_math inline">d</code> into <code class="bp_math inline">v</code> with exactly that</p>
+                <p>
+                  source, color and label, and each of its addressed seeds is the path of an</p>
+                <p>
+                  ancestor edge of <code class="bp_math inline">d</code> that arrives at <code class="bp_math inline">v</code>. The kind fits when: for a</p>
+                <p>
+                  hypothesis, <code class="bp_math inline">v</code> is marked as a hypothesis; for an introduction discharging</p>
+                <p>
+                  <code class="bp_math inline">X</code>, the formula of <code class="bp_math inline">v</code> is <code class="bp_math inline">X\supset Y</code> and the premise carries <code class="bp_math inline">Y</code>; for an</p>
+                <p>
+                  elimination, the major premise carries <code class="bp_math inline">X\supset Y</code>, the minor premise carries</p>
+                <p>
+                  <code class="bp_math inline">X</code>, and <code class="bp_math inline">v</code> carries <code class="bp_math inline">Y</code>. The <em>productions of <code class="bp_math inline">d</code></em> at <code class="bp_math inline">v</code> are those of</p>
+                <p>
+                  the following that <code class="bp_math inline">d</code> supports:</p>
+                <ol start="1">
+                  <li>
+                    <p>
+                      the hypothesis whose seeds are the plain seed and one addressed seed for each ancestor edge that arrives at <code class="bp_math inline">v</code>;</p>
+                    </li>
+                  <li>
+                    <p>
+                      for each deduction edge into <code class="bp_math inline">v</code>, the introduction that uses it;</p>
+                    </li>
+                  <li>
+                    <p>
+                      for each ordered pair of deduction edges into <code class="bp_math inline">v</code>, the elimination that uses the first for the major premise and the second for the minor premise.</p>
+                    </li>
+                  </ol>
+                <p>
+                  The introductions and eliminations carry every addressed seed of <code class="bp_math inline">v</code>.</p>
                 <p>
                   <code>DLDS.Flow.productions_authorized</code></p>
                 <pre>DLDS.Flow.productions_authorized : ∀ (g : Graph) (v : Vertex) (p : DLDS.Flow.ProductionRows.Production),
@@ -6929,11 +7008,11 @@ window.onload = () => {
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-94f45747e6fb48f1»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 3.3. Productions of a DLDS»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Eproductions-005Fauthorized" data-bp-preview-title="DLDS.Flow.productions_authorized" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.productions_authorized"><a href="Validity-and-its-three-views/Rule-applications/#--informal-external-decl-_FLQQ_d-94f45747e6fb48f1_FLQQ_-DLDS___Flow___productions_authorized"><code>DLDS.Flow.productions_authorized</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Eproductions-005Fauthorized" data-bp-preview-title="DLDS.Flow.productions_authorized" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.productions_authorized"><a href="Validity-and-its-three-views/Rule-applications/#--informal-external-decl-_FLQQ_Definition-3___3___-Productions-of-a-DLDS_FLQQ_-DLDS___Flow___productions_authorized"><code>DLDS.Flow.productions_authorized</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6942,7 +7021,7 @@ window.onload = () => {
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-94f45747e6fb48f1_FLQQ_-DLDS___Flow___productions_authorized">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Definition-3___3___-Productions-of-a-DLDS_FLQQ_-DLDS___Flow___productions_authorized">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.Flow.productions_authorized" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">

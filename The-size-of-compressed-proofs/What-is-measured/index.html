@@ -2393,6 +2393,33 @@ html[data-bp-style="bold"] .bp_wrapper div.proof_content {
 .bp_inline_preview_panel[data-bp-preview-mode="hover"] .bp_inline_preview_panel_close {
   display: none;
 }
+</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+main .bp_content pre, main .bp_code_panel pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* The first line of each result already carries its thesis reference. */
+.bp_heading:has(> .bp_heading_title_row_statement), .bp_code_summary_label {
+  display: none;
+}
+
+/* Keep displayed formulas within the result on narrow screens. */
+.bp_content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 </style><style>.bp_summary {
   margin-top: 1rem;
 }
@@ -3728,21 +3755,6 @@ html[data-bp-style="bold"] .bp_graph_legend_swatch {
     right: 0;
     width: auto;
   }
-}
-</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
-  min-width: 0;
-  box-sizing: border-box;
-}
-.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-main .bp_content pre, main .bp_code_panel pre {
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  overflow-wrap: normal;
 }
 </style><script>
       (function () {
@@ -6572,6 +6584,37 @@ window.onload = () => {
   };
 })();</script>
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    const resolvePrelude = (node) => {
+        const table =
+            window.bpTexPreludeTable && typeof window.bpTexPreludeTable === "object"
+                ? window.bpTexPreludeTable
+                : {};
+        const preludeId = (node.getAttribute("data-bp-tex-prelude-id") || "").trim();
+        if (preludeId && typeof table[preludeId] === "string") {
+            return table[preludeId].trim();
+        }
+        const fallback = (node.getAttribute("data-bp-tex-prelude") || "").trim();
+        return fallback;
+    };
+    const renderMath = (node, displayMode) => {
+        const tex = node.textContent || "";
+        const prelude = resolvePrelude(node);
+        const renderInput = prelude ? `${prelude}\n${tex}` : tex;
+        katex.render(renderInput, node, { throwOnError: false, displayMode });
+        node.setAttribute("data-bp-math-rendered", "1");
+    };
+    for (const m of document.querySelectorAll(".bp_math.inline")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, false);
+    }
+    for (const m of document.querySelectorAll(".bp_math.display")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, true);
+    }
+});
+</script>
+    <script>
       (function () {
   function openFromHash() {
     if (!window.location.hash) return;
@@ -6590,6 +6633,8 @@ window.onload = () => {
   }
   window.addEventListener("hashchange", openFromHash);
 })();</script>
+    <script>
+      window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script>
     <script>
       (function () {
   function bindSummaryPreview(root) {
@@ -6896,16 +6941,16 @@ window.onload = () => {
           <section>
             <h1>
               What is measured<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=Deduction-graphs--The-size-of-compressed-proofs--What-is-measured" title="Permalink">🔗</a></span></h1>
-            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«d-abab7931db2cda41»" id="--informal-preview-_FLQQ_d-abab7931db2cda41_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«Definition 6.1. Size of a graph»" id="--informal-preview-_FLQQ_Definition-6___1___-Size-of-a-graph_FLQQ_--statement">
               <div class="bp_heading bp_kind_definition_heading definition_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«d-abab7931db2cda41»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">4.1</span></div>
+                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«Definition 6.1. Size of a graph»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">4.1</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-abab7931db2cda41»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 6.1. Size of a graph»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ESize-002EgraphSize" data-bp-preview-title="DLDS.Size.graphSize" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Size.graphSize"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_d-abab7931db2cda41_FLQQ_-DLDS___Size___graphSize"><code>DLDS.Size.graphSize</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ESize-002EgraphSize" data-bp-preview-title="DLDS.Size.graphSize" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Size.graphSize"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_Definition-6___1___-Size-of-a-graph_FLQQ_-DLDS___Size___graphSize"><code>DLDS.Size.graphSize</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6917,7 +6962,9 @@ window.onload = () => {
                 </div>
               <div class="bp_content bp_kind_definition_content definition_thmcontent">
                 <p>
-                  Definition 6.1 Size of a graph</p>
+                  <strong>Definition 6.1. Size of a graph</strong></p>
+                <p>
+                  The <em>size</em> of a DLDS is the number of symbols needed to write it in the unit of the report on horizontal compression (Section 7 of the report): its vertices, its deduction edges with their colors and dependency labels, and its ancestor edges with their paths.</p>
                 <p>
                   <code>DLDS.Size.graphSize</code></p>
                 <pre>DLDS.Size.graphSize : Graph → ℕ
@@ -6928,11 +6975,11 @@ window.onload = () => {
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">4.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-abab7931db2cda41»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">4.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 6.1. Size of a graph»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ESize-002EgraphSize" data-bp-preview-title="DLDS.Size.graphSize" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Size.graphSize"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_d-abab7931db2cda41_FLQQ_-DLDS___Size___graphSize"><code>DLDS.Size.graphSize</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ESize-002EgraphSize" data-bp-preview-title="DLDS.Size.graphSize" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Size.graphSize"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_Definition-6___1___-Size-of-a-graph_FLQQ_-DLDS___Size___graphSize"><code>DLDS.Size.graphSize</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6941,7 +6988,7 @@ window.onload = () => {
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-abab7931db2cda41_FLQQ_-DLDS___Size___graphSize">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Definition-6___1___-Size-of-a-graph_FLQQ_-DLDS___Size___graphSize">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl def" data-decl="DLDS.Size.graphSize" data-kind="def">
                         <div class="bp_external_decl_signature_wrap">
@@ -6969,16 +7016,16 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
                     </li>
                   </ul>
                 </details></div>
-            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«d-2f938904b03d47c3»" id="--informal-preview-_FLQQ_d-2f938904b03d47c3_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_definition_wrapper definition_thmwrapper definition_thmwrapper theorem-style-definition bp_kind_definition bp_style_definition" title="«Definition 6.2. Size of a certificate»" id="--informal-preview-_FLQQ_Definition-6___2___-Size-of-a-certificate_FLQQ_--statement">
               <div class="bp_heading bp_kind_definition_heading definition_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«d-2f938904b03d47c3»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">4.2</span></div>
+                  <span class="bp_caption bp_kind_definition_caption definition_thmcaption" title="«Definition 6.2. Size of a certificate»">Definition</span><span class="bp_label bp_kind_definition_label definition_thmlabel">4.2</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-2f938904b03d47c3»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 6.2. Size of a certificate»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ESize-002ErouteCount" data-bp-preview-title="DLDS.Size.routeCount" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Size.routeCount"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_d-2f938904b03d47c3_FLQQ_-DLDS___Size___routeCount"><code>DLDS.Size.routeCount</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ESize-002ErouteCount" data-bp-preview-title="DLDS.Size.routeCount" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Size.routeCount"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_Definition-6___2___-Size-of-a-certificate_FLQQ_-DLDS___Size___routeCount"><code>DLDS.Size.routeCount</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6990,7 +7037,9 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
                 </div>
               <div class="bp_content bp_kind_definition_content definition_thmcontent">
                 <p>
-                  Definition 6.2 Size of a certificate</p>
+                  <strong>Definition 6.2. Size of a certificate</strong></p>
+                <p>
+                  The size of a certificate is the total number of routes stored in its rows.</p>
                 <p>
                   <code>DLDS.Size.routeCount</code></p>
                 <pre>DLDS.Size.routeCount : DLDS.Flow.Certificate → ℕ
@@ -7001,11 +7050,11 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">4.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-2f938904b03d47c3»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Definition</span><span class="bp_label lemma_thmlabel bp_code_summary_label">4.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Definition 6.2. Size of a certificate»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 definition</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ESize-002ErouteCount" data-bp-preview-title="DLDS.Size.routeCount" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Size.routeCount"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_d-2f938904b03d47c3_FLQQ_-DLDS___Size___routeCount"><code>DLDS.Size.routeCount</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ESize-002ErouteCount" data-bp-preview-title="DLDS.Size.routeCount" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Size.routeCount"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_Definition-6___2___-Size-of-a-certificate_FLQQ_-DLDS___Size___routeCount"><code>DLDS.Size.routeCount</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7014,12 +7063,12 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-2f938904b03d47c3_FLQQ_-DLDS___Size___routeCount">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Definition-6___2___-Size-of-a-certificate_FLQQ_-DLDS___Size___routeCount">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl def" data-decl="DLDS.Size.routeCount" data-kind="def">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Size.routeCount</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.796">certificate<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Certificate">DLDS.Flow.Certificate<span class="hover-info"><code>DLDS.Flow.Certificate : Type</code><span class="sep"></span><code class="docstring">A certificate: a graph and a stored row of routes for each vertex. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Size.routeCount</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1062">certificate<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Certificate">DLDS.Flow.Certificate<span class="hover-info"><code>DLDS.Flow.Certificate : Type</code><span class="sep"></span><code class="docstring">A certificate: a graph and a stored row of routes for each vertex. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
 
 This type is special-cased by both the kernel and the compiler, and overridden with an efficient
 implementation. Both use a fast arbitrary-precision arithmetic library (usually
@@ -7027,7 +7076,7 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
 </code></span></span></pre></div>
                           <div class="narrow-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">def</span> <span class="unknown token" data-binding="">DLDS.Size.routeCount</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.796">certificate<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Certificate">DLDS.Flow.Certificate<span class="hover-info"><code>DLDS.Flow.Certificate : Type</code><span class="sep"></span><code class="docstring">A certificate: a graph and a stored row of routes for each vertex. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1062">certificate<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Certificate">DLDS.Flow.Certificate<span class="hover-info"><code>DLDS.Flow.Certificate : Type</code><span class="sep"></span><code class="docstring">A certificate: a graph and a stored row of routes for each vertex. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
 
 This type is special-cased by both the kernel and the compiler, and overridden with an efficient
@@ -7044,16 +7093,18 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
                     </li>
                   </ul>
                 </details></div>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-83d82b40a14f4a49»" id="--informal-preview-_FLQQ_d-83d82b40a14f4a49_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«Proposition 6.3. Vertices»" id="--informal-preview-_FLQQ_Proposition-6___3___-Vertices_FLQQ_--statement">
               <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-83d82b40a14f4a49»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">4.3</span></div>
+                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«Proposition 6.3. Vertices»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">4.3</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-83d82b40a14f4a49»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Proposition 6.3. Vertices»" tabindex="0" role="button" aria-label="Lean declarations (all present: 2/2)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 2/2)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ECompression-002Ecompress-005Fvertex-005Fbound-005Fof-005Ftree" data-bp-preview-title="DLDS.Compression.compress_vertex_bound_of_tree" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Compression.compress_vertex_bound_of_tree"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_d-83d82b40a14f4a49_FLQQ_-DLDS___Compression___compress_vertex_bound_of_tree"><code>DLDS.Compression.compress_vertex_bound_of_tree</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ECompression-002Ecompress-005Fvertex-005Fbound-005Fof-005Ftree" data-bp-preview-title="DLDS.Compression.compress_vertex_bound_of_tree" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Compression.compress_vertex_bound_of_tree"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_Proposition-6___3___-Vertices_FLQQ_-DLDS___Compression___compress_vertex_bound_of_tree"><code>DLDS.Compression.compress_vertex_bound_of_tree</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ECompression-002Ecompress-005Fvertex-005Fbound" data-bp-preview-title="DLDS.Compression.compress_vertex_bound" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Compression.compress_vertex_bound"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_Proposition-6___3___-Vertices_FLQQ_-DLDS___Compression___compress_vertex_bound"><code>DLDS.Compression.compress_vertex_bound</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7065,7 +7116,9 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
                 </div>
               <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
                 <p>
-                  Proposition 6.3 Vertices</p>
+                  <strong>Proposition 6.3. Vertices</strong></p>
+                <p>
+                  If no two vertices of the compressed proof of <code class="bp_math inline">t</code> have the same formula at the same level, it has at most <code class="bp_math inline">(H+1)\,N</code> vertices.</p>
                 <p>
                   <code>DLDS.Compression.compress_vertex_bound_of_tree</code></p>
                 <pre>DLDS.Compression.compress_vertex_bound_of_tree : ∀ (t : DLDS.NaturalDeduction.Tree),
@@ -7075,14 +7128,27 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
                   Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
                 <p>
                   <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/TreeVertexBound.lean#L6">Lean source</a></p>
+                <p>
+                  <code>DLDS.Compression.compress_vertex_bound</code></p>
+                <pre>DLDS.Compression.compress_vertex_bound : ∀ (t : DLDS.NaturalDeduction.Tree),
+  DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t) →
+    (DLDS.Compression.compress t).NODES.length ≤
+      (DLDS.Size.GraphSymbolSize.h (DLDS.Compression.compress t) + 1) *
+        DLDS.Size.GraphSymbolSize.m (DLDS.Compression.compress t)
+</pre><p>
+                  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
+                <p>
+                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Separation.lean#L52">Lean source</a></p>
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">4.3</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-83d82b40a14f4a49»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 2/2)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">4.3</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Proposition 6.3. Vertices»" tabindex="0" role="button" aria-label="Lean declarations (all present: 2/2)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 2 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">2 theorems</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ECompression-002Ecompress-005Fvertex-005Fbound-005Fof-005Ftree" data-bp-preview-title="DLDS.Compression.compress_vertex_bound_of_tree" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Compression.compress_vertex_bound_of_tree"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_d-83d82b40a14f4a49_FLQQ_-DLDS___Compression___compress_vertex_bound_of_tree"><code>DLDS.Compression.compress_vertex_bound_of_tree</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ECompression-002Ecompress-005Fvertex-005Fbound-005Fof-005Ftree" data-bp-preview-title="DLDS.Compression.compress_vertex_bound_of_tree" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Compression.compress_vertex_bound_of_tree"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_Proposition-6___3___-Vertices_FLQQ_-DLDS___Compression___compress_vertex_bound_of_tree"><code>DLDS.Compression.compress_vertex_bound_of_tree</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ECompression-002Ecompress-005Fvertex-005Fbound" data-bp-preview-title="DLDS.Compression.compress_vertex_bound" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Compression.compress_vertex_bound"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_Proposition-6___3___-Vertices_FLQQ_-DLDS___Compression___compress_vertex_bound"><code>DLDS.Compression.compress_vertex_bound</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7091,16 +7157,16 @@ implementation. Both use a fast arbitrary-precision arithmetic library (usually
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-83d82b40a14f4a49_FLQQ_-DLDS___Compression___compress_vertex_bound_of_tree">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Proposition-6___3___-Vertices_FLQQ_-DLDS___Compression___compress_vertex_bound_of_tree">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.Compression.compress_vertex_bound_of_tree" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Compression.compress_vertex_bound_of_tree</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree">DLDS.NaturalDeduction.Tree<span class="hover-info"><code>DLDS.NaturalDeduction.Tree : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1590">separated<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t)</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
-    </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.Roles">DLDS.Size.GraphSymbolSize.Roles<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (d : Graph) : Prop</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.length">length<span class="hover-info"><code>List.length.{u_1} {α : Type u_1} : List α → ℕ</code><span class="sep"></span><code class="docstring">The length of a list.
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree">DLDS.NaturalDeduction.Tree<span class="hover-info"><code>DLDS.NaturalDeduction.Tree : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2040">separated<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t)</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+    </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.Roles">DLDS.Size.GraphSymbolSize.Roles<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (d : Graph) : Prop</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.length">length<span class="hover-info"><code>List.length.{u_1} {α : Type u_1} : List α → ℕ</code><span class="sep"></span><code class="docstring">The length of a list.
 
 This function is overridden in the compiler to `lengthTR`, which uses constant stack space.
 
@@ -7119,7 +7185,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree.height">height<span class="hover-info"><code>DLDS.NaturalDeduction.Tree.height : DLDS.NaturalDeduction.Tree → ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree.height">height<span class="hover-info"><code>DLDS.NaturalDeduction.Tree.height : DLDS.NaturalDeduction.Tree → ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7134,15 +7200,15 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `*` in identifiers is `mul`.</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Size.LabelContext.formulaCount">DLDS.Size.LabelContext.formulaCount<span class="hover-info"><code>DLDS.Size.LabelContext.formulaCount (t : DLDS.NaturalDeduction.Tree) : ℕ</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span></pre></div>
+ * The recommended spelling of `*` in identifiers is `mul`.</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Size.LabelContext.formulaCount">DLDS.Size.LabelContext.formulaCount<span class="hover-info"><code>DLDS.Size.LabelContext.formulaCount (t : DLDS.NaturalDeduction.Tree) : ℕ</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span></pre></div>
                           <div class="narrow-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Compression.compress_vertex_bound_of_tree</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree">DLDS.NaturalDeduction.Tree<span class="hover-info"><code>DLDS.NaturalDeduction.Tree : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1590">separated<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t)</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree">DLDS.NaturalDeduction.Tree<span class="hover-info"><code>DLDS.NaturalDeduction.Tree : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2040">separated<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t)</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
     </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.Roles">DLDS.Size.GraphSymbolSize.Roles<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (d : Graph) : Prop</code></span></span><span class="inter-text">
-      </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+      </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text">
-          </span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.length">length<span class="hover-info"><code>List.length.{u_1} {α : Type u_1} : List α → ℕ</code><span class="sep"></span><code class="docstring">The length of a list.
+          </span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.length">length<span class="hover-info"><code>List.length.{u_1} {α : Type u_1} : List α → ℕ</code><span class="sep"></span><code class="docstring">The length of a list.
 
 This function is overridden in the compiler to `lengthTR`, which uses constant stack space.
 
@@ -7161,7 +7227,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree.height">height<span class="hover-info"><code>DLDS.NaturalDeduction.Tree.height : DLDS.NaturalDeduction.Tree → ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree.height">height<span class="hover-info"><code>DLDS.NaturalDeduction.Tree.height : DLDS.NaturalDeduction.Tree → ℕ</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7178,7 +7244,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `*` in identifiers is `mul`.</code></span></span><span class="inter-text">
       </span><span class="const token" data-binding="const-DLDS.Size.LabelContext.formulaCount">DLDS.Size.LabelContext.formulaCount<span class="hover-info"><code>DLDS.Size.LabelContext.formulaCount (t : DLDS.NaturalDeduction.Tree) : ℕ</code></span></span><span class="inter-text">
-        </span><span class="var token" data-binding="var-_uniq.1587">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span></pre></div>
+        </span><span class="var token" data-binding="var-_uniq.2037">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span></pre></div>
                           </div>
                         <div class="bp_external_decl_body"></div>
                         </div>
@@ -7186,66 +7252,15 @@ Conventions for notations in identifiers:
                     <div class="bp_external_decl_meta bp_external_decl_rendered_meta">
                       <span class="bp_external_status_badge bp_external_decl_footer_status bp_external_decl_ok">complete</span></div>
                     </li>
-                  </ul>
-                </details></div>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-228208d7eb06b092»" id="--informal-preview-_FLQQ_d-228208d7eb06b092_FLQQ_--statement">
-              <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
-                <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-228208d7eb06b092»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">4.4</span></div>
-                <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-228208d7eb06b092»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ECompression-002Ecompress-005Fvertex-005Fbound" data-bp-preview-title="DLDS.Compression.compress_vertex_bound" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Compression.compress_vertex_bound"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_d-228208d7eb06b092_FLQQ_-DLDS___Compression___compress_vertex_bound"><code>DLDS.Compression.compress_vertex_bound</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span><span class="bp_extra_slot bp_extra_slot_used_by"><span class="bp_used_by_chip bp_used_by_chip_empty" title="No reverse dependencies">used by 0</span></span></div>
-                </div>
-              <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
-                <p>
-                  Proposition 6.3 Vertices</p>
-                <p>
-                  <code>DLDS.Compression.compress_vertex_bound</code></p>
-                <pre>DLDS.Compression.compress_vertex_bound : ∀ (t : DLDS.NaturalDeduction.Tree),
-  DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t) →
-    (DLDS.Compression.compress t).NODES.length ≤
-      (DLDS.Size.GraphSymbolSize.h (DLDS.Compression.compress t) + 1) *
-        DLDS.Size.GraphSymbolSize.m (DLDS.Compression.compress t)
-</pre><p>
-                  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
-                <p>
-                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Separation.lean#L52">Lean source</a></p>
-                </div>
-              </div>
-            <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">4.4</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-228208d7eb06b092»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ECompression-002Ecompress-005Fvertex-005Fbound" data-bp-preview-title="DLDS.Compression.compress_vertex_bound" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Compression.compress_vertex_bound"><a href="The-size-of-compressed-proofs/What-is-measured/#--informal-external-decl-_FLQQ_d-228208d7eb06b092_FLQQ_-DLDS___Compression___compress_vertex_bound"><code>DLDS.Compression.compress_vertex_bound</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-228208d7eb06b092_FLQQ_-DLDS___Compression___compress_vertex_bound">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Proposition-6___3___-Vertices_FLQQ_-DLDS___Compression___compress_vertex_bound">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.Compression.compress_vertex_bound" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Compression.compress_vertex_bound</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree">DLDS.NaturalDeduction.Tree<span class="hover-info"><code>DLDS.NaturalDeduction.Tree : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2470">separated<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t)</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
-    </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.Roles">DLDS.Size.GraphSymbolSize.Roles<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (d : Graph) : Prop</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.length">length<span class="hover-info"><code>List.length.{u_1} {α : Type u_1} : List α → ℕ</code><span class="sep"></span><code class="docstring">The length of a list.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Compression.compress_vertex_bound</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree">DLDS.NaturalDeduction.Tree<span class="hover-info"><code>DLDS.NaturalDeduction.Tree : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2049">separated<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t)</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+    </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.Roles">DLDS.Size.GraphSymbolSize.Roles<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (d : Graph) : Prop</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.length">length<span class="hover-info"><code>List.length.{u_1} {α : Type u_1} : List α → ℕ</code><span class="sep"></span><code class="docstring">The length of a list.
 
 This function is overridden in the compiler to `lengthTR`, which uses constant stack space.
 
@@ -7264,7 +7279,7 @@ The meaning of this notation is type-dependent.
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.h">DLDS.Size.GraphSymbolSize.h<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.h (d : Graph) : ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+ * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.h">DLDS.Size.GraphSymbolSize.h<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.h (d : Graph) : ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7280,15 +7295,15 @@ The meaning of this notation is type-dependent.
 Conventions for notations in identifiers:
 
  * The recommended spelling of `*` in identifiers is `mul`.</code></span></span><span class="inter-text">
-      </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.m">DLDS.Size.GraphSymbolSize.m<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.m (d : Graph) : ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span></pre></div>
+      </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.m">DLDS.Size.GraphSymbolSize.m<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.m (d : Graph) : ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span></pre></div>
                           <div class="narrow-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Compression.compress_vertex_bound</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree">DLDS.NaturalDeduction.Tree<span class="hover-info"><code>DLDS.NaturalDeduction.Tree : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2470">separated<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t)</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NaturalDeduction.Tree">DLDS.NaturalDeduction.Tree<span class="hover-info"><code>DLDS.NaturalDeduction.Tree : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2049">separated<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (DLDS.Compression.compress t)</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
     </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.Roles">DLDS.Size.GraphSymbolSize.Roles<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.Roles (d : Graph) : Prop</code></span></span><span class="inter-text">
-      </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+      </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text">
-          </span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.length">length<span class="hover-info"><code>List.length.{u_1} {α : Type u_1} : List α → ℕ</code><span class="sep"></span><code class="docstring">The length of a list.
+          </span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.length">length<span class="hover-info"><code>List.length.{u_1} {α : Type u_1} : List α → ℕ</code><span class="sep"></span><code class="docstring">The length of a list.
 
 This function is overridden in the compiler to `lengthTR`, which uses constant stack space.
 
@@ -7308,7 +7323,7 @@ The meaning of this notation is type-dependent.
 Conventions for notations in identifiers:
 
  * The recommended spelling of `+` in identifiers is `add`.</code></span></span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.h">DLDS.Size.GraphSymbolSize.h<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.h (d : Graph) : ℕ</code></span></span><span class="inter-text">
-          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
+          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd">+<span class="hover-info"><code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class="sep"></span><code class="docstring">`a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent. 
 
 Conventions for notations in identifiers:
@@ -7326,7 +7341,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `*` in identifiers is `mul`.</code></span></span><span class="inter-text">
       </span><span class="const token" data-binding="const-DLDS.Size.GraphSymbolSize.m">DLDS.Size.GraphSymbolSize.m<span class="hover-info"><code>DLDS.Size.GraphSymbolSize.m (d : Graph) : ℕ</code></span></span><span class="inter-text">
-        </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2467">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span></pre></div>
+        </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Compression.compress">DLDS.Compression.compress<span class="hover-info"><code>DLDS.Compression.compress (t : DLDS.NaturalDeduction.Tree) : Graph</code><span class="sep"></span><code class="docstring">Applies the rules of horizontal compression and evaluates Flow on the result. If Flow accepts it, with the conclusion at a root, that graph is the compressed proof. Otherwise the two phases are repeated and a merge is kept only when Flow accepts the graph after it. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2046">t<span class="hover-info"><code>DLDS.NaturalDeduction.Tree</code></span></span><span class="unknown token" data-binding="">)</span></pre></div>
                           </div>
                         <div class="bp_external_decl_body">
                           <pre class="docstring">A graph with one vertex per occupied level and formula has the indicated vertex bound. </pre></div>

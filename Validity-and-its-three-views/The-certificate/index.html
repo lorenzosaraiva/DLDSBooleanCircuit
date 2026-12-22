@@ -2393,6 +2393,33 @@ html[data-bp-style="bold"] .bp_wrapper div.proof_content {
 .bp_inline_preview_panel[data-bp-preview-mode="hover"] .bp_inline_preview_panel_close {
   display: none;
 }
+</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+main .bp_content pre, main .bp_code_panel pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* The first line of each result already carries its thesis reference. */
+.bp_heading:has(> .bp_heading_title_row_statement), .bp_code_summary_label {
+  display: none;
+}
+
+/* Keep displayed formulas within the result on narrow screens. */
+.bp_content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 </style><style>.bp_summary {
   margin-top: 1rem;
 }
@@ -3728,21 +3755,6 @@ html[data-bp-style="bold"] .bp_graph_legend_swatch {
     right: 0;
     width: auto;
   }
-}
-</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
-  min-width: 0;
-  box-sizing: border-box;
-}
-.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-main .bp_content pre, main .bp_code_panel pre {
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  overflow-wrap: normal;
 }
 </style><script>
       (function () {
@@ -6572,6 +6584,37 @@ window.onload = () => {
   };
 })();</script>
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    const resolvePrelude = (node) => {
+        const table =
+            window.bpTexPreludeTable && typeof window.bpTexPreludeTable === "object"
+                ? window.bpTexPreludeTable
+                : {};
+        const preludeId = (node.getAttribute("data-bp-tex-prelude-id") || "").trim();
+        if (preludeId && typeof table[preludeId] === "string") {
+            return table[preludeId].trim();
+        }
+        const fallback = (node.getAttribute("data-bp-tex-prelude") || "").trim();
+        return fallback;
+    };
+    const renderMath = (node, displayMode) => {
+        const tex = node.textContent || "";
+        const prelude = resolvePrelude(node);
+        const renderInput = prelude ? `${prelude}\n${tex}` : tex;
+        katex.render(renderInput, node, { throwOnError: false, displayMode });
+        node.setAttribute("data-bp-math-rendered", "1");
+    };
+    for (const m of document.querySelectorAll(".bp_math.inline")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, false);
+    }
+    for (const m of document.querySelectorAll(".bp_math.display")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, true);
+    }
+});
+</script>
+    <script>
       (function () {
   function openFromHash() {
     if (!window.location.hash) return;
@@ -6590,6 +6633,8 @@ window.onload = () => {
   }
   window.addEventListener("hashchange", openFromHash);
 })();</script>
+    <script>
+      window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script>
     <script>
       (function () {
   function bindSummaryPreview(root) {
@@ -6896,16 +6941,16 @@ window.onload = () => {
           <section>
             <h1>
               The certificate<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=Deduction-graphs--Validity-and-its-three-views--The-certificate" title="Permalink">🔗</a></span></h1>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-7250a6bf28b1dce0»" id="--informal-preview-_FLQQ_d-7250a6bf28b1dce0_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«Theorem 3.9. Local checks determine the rows»" id="--informal-preview-_FLQQ_Theorem-3___9___-Local-checks-determine-the-rows_FLQQ_--statement">
               <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-7250a6bf28b1dce0»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">1.1</span></div>
+                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«Theorem 3.9. Local checks determine the rows»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">1.1</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-7250a6bf28b1dce0»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 3.9. Local checks determine the rows»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Estored-005Feq-005Froutes" data-bp-preview-title="DLDS.Flow.stored_eq_routes" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.stored_eq_routes"><a href="Validity-and-its-three-views/The-certificate/#--informal-external-decl-_FLQQ_d-7250a6bf28b1dce0_FLQQ_-DLDS___Flow___stored_eq_routes"><code>DLDS.Flow.stored_eq_routes</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Estored-005Feq-005Froutes" data-bp-preview-title="DLDS.Flow.stored_eq_routes" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.stored_eq_routes"><a href="Validity-and-its-three-views/The-certificate/#--informal-external-decl-_FLQQ_Theorem-3___9___-Local-checks-determine-the-rows_FLQQ_-DLDS___Flow___stored_eq_routes"><code>DLDS.Flow.stored_eq_routes</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6917,7 +6962,11 @@ window.onload = () => {
                 </div>
               <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
                 <p>
-                  Theorem 3.9 Local checks determine the rows</p>
+                  <strong>Theorem 3.9. Local checks determine the rows</strong></p>
+                <p>
+                  Let <code class="bp_math inline">c</code> be a certificate for <code class="bp_math inline">d</code>. If every check of <code class="bp_math inline">c</code> passes, then for every vertex <code class="bp_math inline">v</code> the row <code class="bp_math inline">c(v)</code> and <code class="bp_math inline">\mathrm{Flow}(d,v)</code> contain the same routes.</p>
+                <p>
+                  <strong>Proof idea.</strong> The proof goes down the levels. At a hypothesis, the production check and the first clause of Flow compute the same routes. At any other vertex, if the rows of the premises are the rows of Flow, the production check applies to them the same step that Flow applies, and therefore forces the row of the vertex to be the row of Flow as well.</p>
                 <p>
                   <code>DLDS.Flow.stored_eq_routes</code></p>
                 <pre>DLDS.Flow.stored_eq_routes : ∀ (productionList : DLDS.Flow.ProductionRows.ProductionEntries) (d : Graph)
@@ -6932,11 +6981,11 @@ window.onload = () => {
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-7250a6bf28b1dce0»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 3.9. Local checks determine the rows»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Estored-005Feq-005Froutes" data-bp-preview-title="DLDS.Flow.stored_eq_routes" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.stored_eq_routes"><a href="Validity-and-its-three-views/The-certificate/#--informal-external-decl-_FLQQ_d-7250a6bf28b1dce0_FLQQ_-DLDS___Flow___stored_eq_routes"><code>DLDS.Flow.stored_eq_routes</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Estored-005Feq-005Froutes" data-bp-preview-title="DLDS.Flow.stored_eq_routes" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.stored_eq_routes"><a href="Validity-and-its-three-views/The-certificate/#--informal-external-decl-_FLQQ_Theorem-3___9___-Local-checks-determine-the-rows_FLQQ_-DLDS___Flow___stored_eq_routes"><code>DLDS.Flow.stored_eq_routes</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6945,7 +6994,7 @@ window.onload = () => {
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-7250a6bf28b1dce0_FLQQ_-DLDS___Flow___stored_eq_routes">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Theorem-3___9___-Local-checks-determine-the-rows_FLQQ_-DLDS___Flow___stored_eq_routes">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.Flow.stored_eq_routes" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
@@ -7121,16 +7170,16 @@ Conventions for notations in identifiers:
                     </li>
                   </ul>
                 </details></div>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-f951d4d6d1af7ab0»" id="--informal-preview-_FLQQ_d-f951d4d6d1af7ab0_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«Theorem 3.10. Validity and certificates»" id="--informal-preview-_FLQQ_Theorem-3___10___-Validity-and-certificates_FLQQ_--statement">
               <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-f951d4d6d1af7ab0»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">1.2</span></div>
+                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«Theorem 3.10. Validity and certificates»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">1.2</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-f951d4d6d1af7ab0»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 3.10. Validity and certificates»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Evalid-005Fiff-005Fcertificate" data-bp-preview-title="DLDS.Flow.valid_iff_certificate" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.valid_iff_certificate"><a href="Validity-and-its-three-views/The-certificate/#--informal-external-decl-_FLQQ_d-f951d4d6d1af7ab0_FLQQ_-DLDS___Flow___valid_iff_certificate"><code>DLDS.Flow.valid_iff_certificate</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Evalid-005Fiff-005Fcertificate" data-bp-preview-title="DLDS.Flow.valid_iff_certificate" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.valid_iff_certificate"><a href="Validity-and-its-three-views/The-certificate/#--informal-external-decl-_FLQQ_Theorem-3___10___-Validity-and-certificates_FLQQ_-DLDS___Flow___valid_iff_certificate"><code>DLDS.Flow.valid_iff_certificate</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7142,7 +7191,9 @@ Conventions for notations in identifiers:
                 </div>
               <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
                 <p>
-                  Theorem 3.10 Validity and certificates</p>
+                  <strong>Theorem 3.10. Validity and certificates</strong></p>
+                <p>
+                  For every DLDS <code class="bp_math inline">d</code>, <code class="bp_math inline">\mathrm{Flow}(d)</code> holds if and only if some certificate for <code class="bp_math inline">d</code> passes every check. Moreover, a certificate that passes every check gives a closed natural deduction derivation of the formula of each root.</p>
                 <p>
                   <code>DLDS.Flow.valid_iff_certificate</code></p>
                 <pre>DLDS.Flow.valid_iff_certificate : ∀ (productionList : DLDS.Flow.ProductionList) (d : Graph),
@@ -7158,11 +7209,11 @@ Conventions for notations in identifiers:
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-f951d4d6d1af7ab0»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">1.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 3.10. Validity and certificates»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Evalid-005Fiff-005Fcertificate" data-bp-preview-title="DLDS.Flow.valid_iff_certificate" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.valid_iff_certificate"><a href="Validity-and-its-three-views/The-certificate/#--informal-external-decl-_FLQQ_d-f951d4d6d1af7ab0_FLQQ_-DLDS___Flow___valid_iff_certificate"><code>DLDS.Flow.valid_iff_certificate</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002Evalid-005Fiff-005Fcertificate" data-bp-preview-title="DLDS.Flow.valid_iff_certificate" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.valid_iff_certificate"><a href="Validity-and-its-three-views/The-certificate/#--informal-external-decl-_FLQQ_Theorem-3___10___-Validity-and-certificates_FLQQ_-DLDS___Flow___valid_iff_certificate"><code>DLDS.Flow.valid_iff_certificate</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -7171,13 +7222,13 @@ Conventions for notations in identifiers:
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-f951d4d6d1af7ab0_FLQQ_-DLDS___Flow___valid_iff_certificate">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Theorem-3___10___-Validity-and-certificates_FLQQ_-DLDS___Flow___valid_iff_certificate">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.Flow.valid_iff_certificate" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Flow.valid_iff_certificate</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.898">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.ProductionList">DLDS.Flow.ProductionList<span class="hover-info"><code>DLDS.Flow.ProductionList : Type</code><span class="sep"></span><code class="docstring">The production list used to determine the flow rules for a graph. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1716">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.ProductionList">DLDS.Flow.ProductionList<span class="hover-info"><code>DLDS.Flow.ProductionList : Type</code><span class="sep"></span><code class="docstring">The production list used to determine the flow rules for a graph. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-Iff">(<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
@@ -7187,7 +7238,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `↔` in identifiers is `iff`.
 
- * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="const token" data-binding="const-DLDS.Flow.ValidWith">DLDS.Flow.ValidWith<span class="hover-info"><code>DLDS.Flow.ValidWith (productionList : DLDS.Flow.ProductionList) (d : Graph) : Prop</code><span class="sep"></span><code class="docstring">Flow: validity of a graph together with a table of rule applications. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.898">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
+ * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="const token" data-binding="const-DLDS.Flow.ValidWith">DLDS.Flow.ValidWith<span class="hover-info"><code>DLDS.Flow.ValidWith (productionList : DLDS.Flow.ProductionList) (d : Graph) : Prop</code><span class="sep"></span><code class="docstring">Flow: validity of a graph together with a table of rule applications. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1716">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
 
@@ -7197,9 +7248,9 @@ Conventions for notations in identifiers:
  * The recommended spelling of `↔` in identifiers is `iff`.
 
  * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="inter-text">
-      </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.902">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+      </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1720">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
         </span><span class="const token" data-binding="const-DLDS.Flow.Certificate.Accepted">DLDS.Flow.Certificate.Accepted<span class="hover-info"><code>DLDS.Flow.Certificate.Accepted (k : DLDS.Flow.Kernel) (d : Graph) (c : DLDS.Flow.Certificate) : Prop</code><span class="sep"></span><code class="docstring">The certificate passes: it is formed for the graph, it satisfies the local checks, and its roots are closed. </code></span></span><span class="inter-text">
-          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.kernel">DLDS.Flow.ProductionRows.kernel<span class="hover-info"><code>DLDS.Flow.ProductionRows.kernel (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Flow.Kernel</code><span class="sep"></span><code class="docstring">The step of a table, with the proof that it reads only the rows of the premises. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.898">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.902">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="const token" data-binding="const-Iff">)<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
+          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.kernel">DLDS.Flow.ProductionRows.kernel<span class="hover-info"><code>DLDS.Flow.ProductionRows.kernel (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Flow.Kernel</code><span class="sep"></span><code class="docstring">The step of a table, with the proof that it reads only the rows of the premises. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1716">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1720">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="const token" data-binding="const-Iff">)<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
 
@@ -7218,11 +7269,11 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-    </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.908">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Certificate">DLDS.Flow.Certificate<span class="hover-info"><code>DLDS.Flow.Certificate : Type</code><span class="sep"></span><code class="docstring">A certificate: a graph and a stored row of routes for each vertex. </code></span></span><span class="unknown token" data-binding="">),</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1726">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Certificate">DLDS.Flow.Certificate<span class="hover-info"><code>DLDS.Flow.Certificate : Type</code><span class="sep"></span><code class="docstring">A certificate: a graph and a stored row of routes for each vertex. </code></span></span><span class="unknown token" data-binding="">),</span><span class="inter-text">
       </span><span class="const token" data-binding="const-DLDS.Flow.Certificate.Accepted">DLDS.Flow.Certificate.Accepted<span class="hover-info"><code>DLDS.Flow.Certificate.Accepted (k : DLDS.Flow.Kernel) (d : Graph) (c : DLDS.Flow.Certificate) : Prop</code><span class="sep"></span><code class="docstring">The certificate passes: it is formed for the graph, it satisfies the local checks, and its roots are closed. </code></span></span><span class="inter-text">
-          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.kernel">DLDS.Flow.ProductionRows.kernel<span class="hover-info"><code>DLDS.Flow.ProductionRows.kernel (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Flow.Kernel</code><span class="sep"></span><code class="docstring">The step of a table, with the proof that it reads only the rows of the premises. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.898">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.908">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text">
-        </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.912">v<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">∈</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
-          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-Graph.neighborhood.outgoing">Graph.neighborhood.outgoing<span class="hover-info"><code>Graph.neighborhood.outgoing (NODE : Vertex) (DLDS : Graph) : List Deduction</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.912">v<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.isEmpty">isEmpty<span class="hover-info"><code>List.isEmpty.{u} {α : Type u} : List α → Bool</code><span class="sep"></span><code class="docstring">Checks whether a list is empty.
+          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.kernel">DLDS.Flow.ProductionRows.kernel<span class="hover-info"><code>DLDS.Flow.ProductionRows.kernel (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Flow.Kernel</code><span class="sep"></span><code class="docstring">The step of a table, with the proof that it reads only the rows of the premises. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1716">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1726">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text">
+        </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1730">v<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">∈</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-Graph.neighborhood.outgoing">Graph.neighborhood.outgoing<span class="hover-info"><code>Graph.neighborhood.outgoing (NODE : Vertex) (DLDS : Graph) : List Deduction</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1730">v<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.isEmpty">isEmpty<span class="hover-info"><code>List.isEmpty.{u} {α : Type u} : List α → Bool</code><span class="sep"></span><code class="docstring">Checks whether a list is empty.
 
 `O(1)`.
 
@@ -7268,12 +7319,12 @@ Conventions for notations in identifiers:
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `[]` in identifiers is `nil`.</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.912">v<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span></pre></div>
+ * The recommended spelling of `[]` in identifiers is `nil`.</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1730">v<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span></pre></div>
                           <div class="narrow-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Flow.valid_iff_certificate</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.898">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1716">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
     </span><span class="const token" data-binding="const-DLDS.Flow.ProductionList">DLDS.Flow.ProductionList<span class="hover-info"><code>DLDS.Flow.ProductionList : Type</code><span class="sep"></span><code class="docstring">The production list used to determine the flow rules for a graph. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-Iff">(<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
@@ -7283,7 +7334,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `↔` in identifiers is `iff`.
 
- * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="const token" data-binding="const-DLDS.Flow.ValidWith">DLDS.Flow.ValidWith<span class="hover-info"><code>DLDS.Flow.ValidWith (productionList : DLDS.Flow.ProductionList) (d : Graph) : Prop</code><span class="sep"></span><code class="docstring">Flow: validity of a graph together with a table of rule applications. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.898">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
+ * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="const token" data-binding="const-DLDS.Flow.ValidWith">DLDS.Flow.ValidWith<span class="hover-info"><code>DLDS.Flow.ValidWith (productionList : DLDS.Flow.ProductionList) (d : Graph) : Prop</code><span class="sep"></span><code class="docstring">Flow: validity of a graph together with a table of rule applications. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1716">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
 
@@ -7293,11 +7344,11 @@ Conventions for notations in identifiers:
  * The recommended spelling of `↔` in identifiers is `iff`.
 
  * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="inter-text">
-      </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.902">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+      </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1720">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
         </span><span class="const token" data-binding="const-DLDS.Flow.Certificate.Accepted">DLDS.Flow.Certificate.Accepted<span class="hover-info"><code>DLDS.Flow.Certificate.Accepted (k : DLDS.Flow.Kernel) (d : Graph) (c : DLDS.Flow.Certificate) : Prop</code><span class="sep"></span><code class="docstring">The certificate passes: it is formed for the graph, it satisfies the local checks, and its roots are closed. </code></span></span><span class="inter-text">
           </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.kernel">DLDS.Flow.ProductionRows.kernel<span class="hover-info"><code>DLDS.Flow.ProductionRows.kernel (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Flow.Kernel</code><span class="sep"></span><code class="docstring">The step of a table, with the proof that it reads only the rows of the premises. </code></span></span><span class="inter-text">
-            </span><span class="var token" data-binding="var-_uniq.898">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-          </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.902">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="const token" data-binding="const-Iff">)<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
+            </span><span class="var token" data-binding="var-_uniq.1716">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+          </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1720">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="const token" data-binding="const-Iff">)<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
 
@@ -7316,14 +7367,14 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-    </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.908">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Certificate">DLDS.Flow.Certificate<span class="hover-info"><code>DLDS.Flow.Certificate : Type</code><span class="sep"></span><code class="docstring">A certificate: a graph and a stored row of routes for each vertex. </code></span></span><span class="unknown token" data-binding="">),</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1726">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Certificate">DLDS.Flow.Certificate<span class="hover-info"><code>DLDS.Flow.Certificate : Type</code><span class="sep"></span><code class="docstring">A certificate: a graph and a stored row of routes for each vertex. </code></span></span><span class="unknown token" data-binding="">),</span><span class="inter-text">
       </span><span class="const token" data-binding="const-DLDS.Flow.Certificate.Accepted">DLDS.Flow.Certificate.Accepted<span class="hover-info"><code>DLDS.Flow.Certificate.Accepted (k : DLDS.Flow.Kernel) (d : Graph) (c : DLDS.Flow.Certificate) : Prop</code><span class="sep"></span><code class="docstring">The certificate passes: it is formed for the graph, it satisfies the local checks, and its roots are closed. </code></span></span><span class="inter-text">
           </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.kernel">DLDS.Flow.ProductionRows.kernel<span class="hover-info"><code>DLDS.Flow.ProductionRows.kernel (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Flow.Kernel</code><span class="sep"></span><code class="docstring">The step of a table, with the proof that it reads only the rows of the premises. </code></span></span><span class="inter-text">
-            </span><span class="var token" data-binding="var-_uniq.898">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-          </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.908">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text">
-        </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.912">v<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">∈</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
-          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-Graph.neighborhood.outgoing">Graph.neighborhood.outgoing<span class="hover-info"><code>Graph.neighborhood.outgoing (NODE : Vertex) (DLDS : Graph) : List Deduction</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.912">v<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text">
-                  </span><span class="var token" data-binding="var-_uniq.899">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.isEmpty">isEmpty<span class="hover-info"><code>List.isEmpty.{u} {α : Type u} : List α → Bool</code><span class="sep"></span><code class="docstring">Checks whether a list is empty.
+            </span><span class="var token" data-binding="var-_uniq.1716">productionList<span class="hover-info"><code>DLDS.Flow.ProductionList</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+          </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1726">cert<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text">
+        </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1730">v<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">∈</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Graph.NODES">NODES<span class="hover-info"><code>Graph.NODES (self : Graph) : List Vertex</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+          </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-Graph.neighborhood.outgoing">Graph.neighborhood.outgoing<span class="hover-info"><code>Graph.neighborhood.outgoing (NODE : Vertex) (DLDS : Graph) : List Deduction</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1730">v<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text">
+                  </span><span class="var token" data-binding="var-_uniq.1717">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-List.isEmpty">isEmpty<span class="hover-info"><code>List.isEmpty.{u} {α : Type u} : List α → Bool</code><span class="sep"></span><code class="docstring">Checks whether a list is empty.
 
 `O(1)`.
 
@@ -7371,7 +7422,7 @@ Conventions for notations in identifiers:
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `[]` in identifiers is `nil`.</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.912">v<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span></pre></div>
+ * The recommended spelling of `[]` in identifiers is `nil`.</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1730">v<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span></pre></div>
                           </div>
                         <div class="bp_external_decl_body"></div>
                         </div>

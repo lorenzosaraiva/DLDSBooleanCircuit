@@ -2393,6 +2393,33 @@ html[data-bp-style="bold"] .bp_wrapper div.proof_content {
 .bp_inline_preview_panel[data-bp-preview-mode="hover"] .bp_inline_preview_panel_close {
   display: none;
 }
+</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+main .bp_content pre, main .bp_code_panel pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* The first line of each result already carries its thesis reference. */
+.bp_heading:has(> .bp_heading_title_row_statement), .bp_code_summary_label {
+  display: none;
+}
+
+/* Keep displayed formulas within the result on narrow screens. */
+.bp_content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 </style><style>.bp_summary {
   margin-top: 1rem;
 }
@@ -3728,21 +3755,6 @@ html[data-bp-style="bold"] .bp_graph_legend_swatch {
     right: 0;
     width: auto;
   }
-}
-</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
-  min-width: 0;
-  box-sizing: border-box;
-}
-.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-main .bp_content pre, main .bp_code_panel pre {
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  overflow-wrap: normal;
 }
 </style><script>
       (function () {
@@ -6572,6 +6584,37 @@ window.onload = () => {
   };
 })();</script>
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    const resolvePrelude = (node) => {
+        const table =
+            window.bpTexPreludeTable && typeof window.bpTexPreludeTable === "object"
+                ? window.bpTexPreludeTable
+                : {};
+        const preludeId = (node.getAttribute("data-bp-tex-prelude-id") || "").trim();
+        if (preludeId && typeof table[preludeId] === "string") {
+            return table[preludeId].trim();
+        }
+        const fallback = (node.getAttribute("data-bp-tex-prelude") || "").trim();
+        return fallback;
+    };
+    const renderMath = (node, displayMode) => {
+        const tex = node.textContent || "";
+        const prelude = resolvePrelude(node);
+        const renderInput = prelude ? `${prelude}\n${tex}` : tex;
+        katex.render(renderInput, node, { throwOnError: false, displayMode });
+        node.setAttribute("data-bp-math-rendered", "1");
+    };
+    for (const m of document.querySelectorAll(".bp_math.inline")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, false);
+    }
+    for (const m of document.querySelectorAll(".bp_math.display")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, true);
+    }
+});
+</script>
+    <script>
       (function () {
   function openFromHash() {
     if (!window.location.hash) return;
@@ -6590,6 +6633,8 @@ window.onload = () => {
   }
   window.addEventListener("hashchange", openFromHash);
 })();</script>
+    <script>
+      window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script>
     <script>
       (function () {
   function bindSummaryPreview(root) {
@@ -6896,16 +6941,20 @@ window.onload = () => {
           <section>
             <h1>
               The equivalence<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=Deduction-graphs--Non-Hamiltonicity--The-equivalence" title="Permalink">🔗</a></span></h1>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-83fc056a88b00c63»" id="--informal-preview-_FLQQ_d-83fc056a88b00c63_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«Theorem 7.5. Non-Hamiltonicity as validity»" id="--informal-preview-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_--statement">
               <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-83fc056a88b00c63»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">5.1</span></div>
+                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«Theorem 7.5. Non-Hamiltonicity as validity»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">5.1</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-83fc056a88b00c63»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 7.5. Non-Hamiltonicity as validity»" tabindex="0" role="button" aria-label="Lean declarations (all present: 3/3)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 3/3)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Eschema-005Fderivable-005Fiff" data-bp-preview-title="DLDS.NonHamiltonicity.schema_derivable_iff" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.schema_derivable_iff"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_d-83fc056a88b00c63_FLQQ_-DLDS___NonHamiltonicity___schema_derivable_iff"><code>DLDS.NonHamiltonicity.schema_derivable_iff</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Eschema-005Fderivable-005Fiff" data-bp-preview-title="DLDS.NonHamiltonicity.schema_derivable_iff" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.schema_derivable_iff"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___schema_derivable_iff"><code>DLDS.NonHamiltonicity.schema_derivable_iff</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Evalid-005Froot" data-bp-preview-title="DLDS.NonHamiltonicity.valid_root" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.valid_root"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___valid_root"><code>DLDS.NonHamiltonicity.valid_root</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Eno-005Fcycle-005Fiff-005Fchecks" data-bp-preview-title="DLDS.NonHamiltonicity.no_cycle_iff_checks" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.no_cycle_iff_checks"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___no_cycle_iff_checks"><code>DLDS.NonHamiltonicity.no_cycle_iff_checks</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6917,7 +6966,29 @@ window.onload = () => {
                 </div>
               <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
                 <p>
-                  Theorem 7.5 Non-Hamiltonicity as validity</p>
+                  <strong>Theorem 7.5. Non-Hamiltonicity as validity</strong></p>
+                <p>
+                  For every graph <code class="bp_math inline">G</code>, the following are equivalent.</p>
+                <ol start="1">
+                  <li>
+                    <p>
+                      <code class="bp_math inline">G</code> has no Hamiltonian cycle.</p>
+                    </li>
+                  <li>
+                    <p>
+                      <code class="bp_math inline">\alpha_G</code> is derivable in natural deduction with no open assumption.</p>
+                    </li>
+                  <li>
+                    <p>
+                      There is a DLDS <code class="bp_math inline">d</code> with <code class="bp_math inline">\mathrm{Flow}(d)</code> and a root of <code class="bp_math inline">d</code> whose formula is <code class="bp_math inline">\alpha_G</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      There are a DLDS <code class="bp_math inline">d</code> with a root whose formula is <code class="bp_math inline">\alpha_G</code> and a certificate for it that passes every check.</p>
+                    </li>
+                  </ol>
+                <p>
+                  <strong>Proof idea.</strong> From (1) to (2): the generated proof, closed over the full list of hypotheses, is a closed derivation of <code class="bp_math inline">\alpha_G</code>. From (2) to (1): suppose <code class="bp_math inline">G</code> had a Hamiltonian cycle. Assign true to <code class="bp_math inline">X_{i,v}</code> exactly when <code class="bp_math inline">v</code> is the <code class="bp_math inline">i</code>-th vertex of the cycle, with the first vertex again at position <code class="bp_math inline">n+1</code>, true to every <code class="bp_math inline">O_i</code>, and false to <code class="bp_math inline">q</code>. Every hypothesis of <code class="bp_math inline">\alpha_G</code> is then true and its conclusion false, which contradicts derivability. From (2) to (3), the tree is a valid DLDS by Theorem 4.1. From (3) to (2), Flow implies derivability of the root formula by Theorem 3.16. The equivalence of (3) and (4) is Theorem 3.10.</p>
                 <p>
                   <code>DLDS.NonHamiltonicity.schema_derivable_iff</code></p>
                 <pre>DLDS.NonHamiltonicity.schema_derivable_iff : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph),
@@ -6927,14 +6998,42 @@ window.onload = () => {
                   Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
                 <p>
                   <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/GraphFormula/Derivability.lean#L47">Lean source</a></p>
+                <p>
+                  <code>DLDS.NonHamiltonicity.valid_root</code></p>
+                <pre>DLDS.NonHamiltonicity.valid_root : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph),
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g ↔
+    ∃ d r,
+      DLDS.Flow.Valid d ∧
+        DLDS.Compression.HorizontalCompressionInput.RootAt d r ∧ r.FORMULA = DLDS.NonHamiltonicity.schemaFormula g
+</pre><p>
+                  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
+                <p>
+                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/GraphCertificates.lean#L63">Lean source</a></p>
+                <p>
+                  <code>DLDS.NonHamiltonicity.no_cycle_iff_checks</code></p>
+                <pre>DLDS.NonHamiltonicity.no_cycle_iff_checks : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph),
+  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g ↔
+    ∃ d r c,
+      DLDS.Compression.HorizontalCompressionInput.RootAt d r ∧
+        r.FORMULA = DLDS.NonHamiltonicity.schemaFormula g ∧
+          ∀ i ∈ DLDS.Flow.Positions.positions d,
+            DLDS.Flow.Positions.check (DLDS.Flow.ProductionRows.kernel (DLDS.Flow.productions d)) d c i = true
+</pre><p>
+                  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
+                <p>
+                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/GraphCertificates.lean#L51">Lean source</a></p>
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">5.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-83fc056a88b00c63»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 3/3)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">5.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Theorem 7.5. Non-Hamiltonicity as validity»" tabindex="0" role="button" aria-label="Lean declarations (all present: 3/3)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 3 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">3 theorems</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Eschema-005Fderivable-005Fiff" data-bp-preview-title="DLDS.NonHamiltonicity.schema_derivable_iff" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.schema_derivable_iff"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_d-83fc056a88b00c63_FLQQ_-DLDS___NonHamiltonicity___schema_derivable_iff"><code>DLDS.NonHamiltonicity.schema_derivable_iff</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Eschema-005Fderivable-005Fiff" data-bp-preview-title="DLDS.NonHamiltonicity.schema_derivable_iff" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.schema_derivable_iff"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___schema_derivable_iff"><code>DLDS.NonHamiltonicity.schema_derivable_iff</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Evalid-005Froot" data-bp-preview-title="DLDS.NonHamiltonicity.valid_root" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.valid_root"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___valid_root"><code>DLDS.NonHamiltonicity.valid_root</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Eno-005Fcycle-005Fiff-005Fchecks" data-bp-preview-title="DLDS.NonHamiltonicity.no_cycle_iff_checks" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.no_cycle_iff_checks"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___no_cycle_iff_checks"><code>DLDS.NonHamiltonicity.no_cycle_iff_checks</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6943,7 +7042,7 @@ window.onload = () => {
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-83fc056a88b00c63_FLQQ_-DLDS___NonHamiltonicity___schema_derivable_iff">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___schema_derivable_iff">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.NonHamiltonicity.schema_derivable_iff" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
@@ -7025,64 +7124,13 @@ Conventions for notations in identifiers:
                     <div class="bp_external_decl_meta bp_external_decl_rendered_meta">
                       <span class="bp_external_status_badge bp_external_decl_footer_status bp_external_decl_ok">complete</span></div>
                     </li>
-                  </ul>
-                </details></div>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-108e9e28e8984502»" id="--informal-preview-_FLQQ_d-108e9e28e8984502_FLQQ_--statement">
-              <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
-                <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-108e9e28e8984502»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">5.2</span></div>
-                <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-108e9e28e8984502»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Evalid-005Froot" data-bp-preview-title="DLDS.NonHamiltonicity.valid_root" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.valid_root"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_d-108e9e28e8984502_FLQQ_-DLDS___NonHamiltonicity___valid_root"><code>DLDS.NonHamiltonicity.valid_root</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span><span class="bp_extra_slot bp_extra_slot_used_by"><span class="bp_used_by_chip bp_used_by_chip_empty" title="No reverse dependencies">used by 0</span></span></div>
-                </div>
-              <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
-                <p>
-                  Theorem 7.5 Non-Hamiltonicity as validity</p>
-                <p>
-                  <code>DLDS.NonHamiltonicity.valid_root</code></p>
-                <pre>DLDS.NonHamiltonicity.valid_root : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph),
-  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g ↔
-    ∃ d r,
-      DLDS.Flow.Valid d ∧
-        DLDS.Compression.HorizontalCompressionInput.RootAt d r ∧ r.FORMULA = DLDS.NonHamiltonicity.schemaFormula g
-</pre><p>
-                  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
-                <p>
-                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/GraphCertificates.lean#L63">Lean source</a></p>
-                </div>
-              </div>
-            <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">5.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-108e9e28e8984502»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Evalid-005Froot" data-bp-preview-title="DLDS.NonHamiltonicity.valid_root" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.valid_root"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_d-108e9e28e8984502_FLQQ_-DLDS___NonHamiltonicity___valid_root"><code>DLDS.NonHamiltonicity.valid_root</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-108e9e28e8984502_FLQQ_-DLDS___NonHamiltonicity___valid_root">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___valid_root">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.NonHamiltonicity.valid_root" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.NonHamiltonicity.valid_root</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.882">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph">DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.11">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph">DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-Not">¬<span class="hover-info"><code>Not (a : Prop) : Prop</code><span class="sep"></span><code class="docstring">`Not p`, or `¬p`, is the negation of `p`. It is defined to be `p → False`,
 so if your goal is `¬p` you can use `intro h` to turn the goal into
 `h : p ⊢ False`, and if you have `hn : ¬p` and `h : p` then `hn h : False`
@@ -7094,7 +7142,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `¬` in identifiers is `not`.</code></span></span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle">DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
   (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Prop</code></span></span><span class="inter-text">
-        </span><span class="var token" data-binding="var-_uniq.882">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
+        </span><span class="var token" data-binding="var-_uniq.11">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
 
@@ -7104,8 +7152,8 @@ Conventions for notations in identifiers:
  * The recommended spelling of `↔` in identifiers is `iff`.
 
  * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="inter-text">
-    </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.884">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.885">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
-      </span><span class="const token" data-binding="const-DLDS.Flow.Valid">DLDS.Flow.Valid<span class="hover-info"><code>DLDS.Flow.Valid (g : Graph) : Prop</code><span class="sep"></span><code class="docstring">Graph validity using all authorized production shapes and their graph-determined seeds. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.884">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
+    </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.13">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+      </span><span class="const token" data-binding="const-DLDS.Flow.Valid">DLDS.Flow.Valid<span class="hover-info"><code>DLDS.Flow.Valid (g : Graph) : Prop</code><span class="sep"></span><code class="docstring">Graph validity using all authorized production shapes and their graph-determined seeds. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.13">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
 constructed and destructed like a pair: if `ha : a` and `hb : b` then
 `⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.
 
@@ -7115,7 +7163,7 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-        </span><span class="const token" data-binding="const-DLDS.Compression.HorizontalCompressionInput.RootAt">DLDS.Compression.HorizontalCompressionInput.RootAt<span class="hover-info"><code>DLDS.Compression.HorizontalCompressionInput.RootAt (d : Graph) (root : Vertex) : Prop</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.884">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.885">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
+        </span><span class="const token" data-binding="const-DLDS.Compression.HorizontalCompressionInput.RootAt">DLDS.Compression.HorizontalCompressionInput.RootAt<span class="hover-info"><code>DLDS.Compression.HorizontalCompressionInput.RootAt (d : Graph) (root : Vertex) : Prop</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.13">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
 constructed and destructed like a pair: if `ha : a` and `hb : b` then
 `⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.
 
@@ -7125,7 +7173,7 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-          </span><span class="var token" data-binding="var-_uniq.885">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
+          </span><span class="var token" data-binding="var-_uniq.14">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 ```
@@ -7154,10 +7202,10 @@ For more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `=` in identifiers is `eq`.</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.schemaFormula">DLDS.NonHamiltonicity.schemaFormula<span class="hover-info"><code>DLDS.NonHamiltonicity.schemaFormula (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Formula</code><span class="sep"></span><code class="docstring">The formula of a graph: its hypotheses chained into the atom `q`. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.882">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span></pre></div>
+ * The recommended spelling of `=` in identifiers is `eq`.</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.schemaFormula">DLDS.NonHamiltonicity.schemaFormula<span class="hover-info"><code>DLDS.NonHamiltonicity.schemaFormula (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Formula</code><span class="sep"></span><code class="docstring">The formula of a graph: its hypotheses chained into the atom `q`. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.11">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span></pre></div>
                           <div class="narrow-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.NonHamiltonicity.valid_root</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.882">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.11">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
     </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph">DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-Not">¬<span class="hover-info"><code>Not (a : Prop) : Prop</code><span class="sep"></span><code class="docstring">`Not p`, or `¬p`, is the negation of `p`. It is defined to be `p → False`,
 so if your goal is `¬p` you can use `intro h` to turn the goal into
@@ -7170,7 +7218,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `¬` in identifiers is `not`.</code></span></span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle">DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
   (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Prop</code></span></span><span class="inter-text">
-        </span><span class="var token" data-binding="var-_uniq.882">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
+        </span><span class="var token" data-binding="var-_uniq.11">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
 
@@ -7180,8 +7228,8 @@ Conventions for notations in identifiers:
  * The recommended spelling of `↔` in identifiers is `iff`.
 
  * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="inter-text">
-    </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.884">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.885">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
-      </span><span class="const token" data-binding="const-DLDS.Flow.Valid">DLDS.Flow.Valid<span class="hover-info"><code>DLDS.Flow.Valid (g : Graph) : Prop</code><span class="sep"></span><code class="docstring">Graph validity using all authorized production shapes and their graph-determined seeds. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.884">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
+    </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.13">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+      </span><span class="const token" data-binding="const-DLDS.Flow.Valid">DLDS.Flow.Valid<span class="hover-info"><code>DLDS.Flow.Valid (g : Graph) : Prop</code><span class="sep"></span><code class="docstring">Graph validity using all authorized production shapes and their graph-determined seeds. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.13">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
 constructed and destructed like a pair: if `ha : a` and `hb : b` then
 `⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.
 
@@ -7192,7 +7240,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
         </span><span class="const token" data-binding="const-DLDS.Compression.HorizontalCompressionInput.RootAt">DLDS.Compression.HorizontalCompressionInput.RootAt<span class="hover-info"><code>DLDS.Compression.HorizontalCompressionInput.RootAt (d : Graph) (root : Vertex) : Prop</code></span></span><span class="inter-text">
-            </span><span class="var token" data-binding="var-_uniq.884">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.885">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
+            </span><span class="var token" data-binding="var-_uniq.13">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
 constructed and destructed like a pair: if `ha : a` and `hb : b` then
 `⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.
 
@@ -7202,7 +7250,7 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-          </span><span class="var token" data-binding="var-_uniq.885">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
+          </span><span class="var token" data-binding="var-_uniq.14">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 ```
@@ -7233,7 +7281,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `=` in identifiers is `eq`.</code></span></span><span class="inter-text">
             </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.schemaFormula">DLDS.NonHamiltonicity.schemaFormula<span class="hover-info"><code>DLDS.NonHamiltonicity.schemaFormula (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Formula</code><span class="sep"></span><code class="docstring">The formula of a graph: its hypotheses chained into the atom `q`. </code></span></span><span class="inter-text">
-              </span><span class="var token" data-binding="var-_uniq.882">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span></pre></div>
+              </span><span class="var token" data-binding="var-_uniq.11">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span></pre></div>
                           </div>
                         <div class="bp_external_decl_body"></div>
                         </div>
@@ -7241,66 +7289,13 @@ Conventions for notations in identifiers:
                     <div class="bp_external_decl_meta bp_external_decl_rendered_meta">
                       <span class="bp_external_status_badge bp_external_decl_footer_status bp_external_decl_ok">complete</span></div>
                     </li>
-                  </ul>
-                </details></div>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-80cbc5a8a7d4715b»" id="--informal-preview-_FLQQ_d-80cbc5a8a7d4715b_FLQQ_--statement">
-              <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
-                <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-80cbc5a8a7d4715b»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">5.3</span></div>
-                <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-80cbc5a8a7d4715b»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Eno-005Fcycle-005Fiff-005Fchecks" data-bp-preview-title="DLDS.NonHamiltonicity.no_cycle_iff_checks" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.no_cycle_iff_checks"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_d-80cbc5a8a7d4715b_FLQQ_-DLDS___NonHamiltonicity___no_cycle_iff_checks"><code>DLDS.NonHamiltonicity.no_cycle_iff_checks</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span><span class="bp_extra_slot bp_extra_slot_used_by"><span class="bp_used_by_chip bp_used_by_chip_empty" title="No reverse dependencies">used by 0</span></span></div>
-                </div>
-              <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
-                <p>
-                  Theorem 7.5 Non-Hamiltonicity as validity</p>
-                <p>
-                  <code>DLDS.NonHamiltonicity.no_cycle_iff_checks</code></p>
-                <pre>DLDS.NonHamiltonicity.no_cycle_iff_checks : ∀ (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph),
-  ¬DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle g ↔
-    ∃ d r c,
-      DLDS.Compression.HorizontalCompressionInput.RootAt d r ∧
-        r.FORMULA = DLDS.NonHamiltonicity.schemaFormula g ∧
-          ∀ i ∈ DLDS.Flow.Positions.positions d,
-            DLDS.Flow.Positions.check (DLDS.Flow.ProductionRows.kernel (DLDS.Flow.productions d)) d c i = true
-</pre><p>
-                  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
-                <p>
-                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/GraphCertificates.lean#L51">Lean source</a></p>
-                </div>
-              </div>
-            <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">5.3</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-80cbc5a8a7d4715b»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002ENonHamiltonicity-002Eno-005Fcycle-005Fiff-005Fchecks" data-bp-preview-title="DLDS.NonHamiltonicity.no_cycle_iff_checks" data-bp-preview-key="Informal.LeanCodePreview.DLDS.NonHamiltonicity.no_cycle_iff_checks"><a href="Non-Hamiltonicity/The-equivalence/#--informal-external-decl-_FLQQ_d-80cbc5a8a7d4715b_FLQQ_-DLDS___NonHamiltonicity___no_cycle_iff_checks"><code>DLDS.NonHamiltonicity.no_cycle_iff_checks</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-80cbc5a8a7d4715b_FLQQ_-DLDS___NonHamiltonicity___no_cycle_iff_checks">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Theorem-7___5___-Non-Hamiltonicity-as-validity_FLQQ_-DLDS___NonHamiltonicity___no_cycle_iff_checks">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.NonHamiltonicity.no_cycle_iff_checks" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.NonHamiltonicity.no_cycle_iff_checks</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1761">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph">DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.19">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph">DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-Not">¬<span class="hover-info"><code>Not (a : Prop) : Prop</code><span class="sep"></span><code class="docstring">`Not p`, or `¬p`, is the negation of `p`. It is defined to be `p → False`,
 so if your goal is `¬p` you can use `intro h` to turn the goal into
 `h : p ⊢ False`, and if you have `hn : ¬p` and `h : p` then `hn h : False`
@@ -7312,7 +7307,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `¬` in identifiers is `not`.</code></span></span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle">DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
   (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Prop</code></span></span><span class="inter-text">
-        </span><span class="var token" data-binding="var-_uniq.1761">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
+        </span><span class="var token" data-binding="var-_uniq.19">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
 
@@ -7322,8 +7317,8 @@ Conventions for notations in identifiers:
  * The recommended spelling of `↔` in identifiers is `iff`.
 
  * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="inter-text">
-    </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1764">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1765">c<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
-      </span><span class="const token" data-binding="const-DLDS.Compression.HorizontalCompressionInput.RootAt">DLDS.Compression.HorizontalCompressionInput.RootAt<span class="hover-info"><code>DLDS.Compression.HorizontalCompressionInput.RootAt (d : Graph) (root : Vertex) : Prop</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1764">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
+    </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.22">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.23">c<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+      </span><span class="const token" data-binding="const-DLDS.Compression.HorizontalCompressionInput.RootAt">DLDS.Compression.HorizontalCompressionInput.RootAt<span class="hover-info"><code>DLDS.Compression.HorizontalCompressionInput.RootAt (d : Graph) (root : Vertex) : Prop</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.22">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
 constructed and destructed like a pair: if `ha : a` and `hb : b` then
 `⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.
 
@@ -7333,7 +7328,7 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-        </span><span class="var token" data-binding="var-_uniq.1764">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
+        </span><span class="var token" data-binding="var-_uniq.22">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 ```
@@ -7362,7 +7357,7 @@ For more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/
 
 Conventions for notations in identifiers:
 
- * The recommended spelling of `=` in identifiers is `eq`.</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.schemaFormula">DLDS.NonHamiltonicity.schemaFormula<span class="hover-info"><code>DLDS.NonHamiltonicity.schemaFormula (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Formula</code><span class="sep"></span><code class="docstring">The formula of a graph: its hypotheses chained into the atom `q`. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1761">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
+ * The recommended spelling of `=` in identifiers is `eq`.</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.schemaFormula">DLDS.NonHamiltonicity.schemaFormula<span class="hover-info"><code>DLDS.NonHamiltonicity.schemaFormula (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Formula</code><span class="sep"></span><code class="docstring">The formula of a graph: its hypotheses chained into the atom `q`. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.19">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
 constructed and destructed like a pair: if `ha : a` and `hb : b` then
 `⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.
 
@@ -7372,12 +7367,12 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-          </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1770">i<span class="hover-info"><code>DLDS.Search.AuthorizedPositions.Position</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">∈</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Positions.positions">DLDS.Flow.Positions.positions<span class="hover-info"><code>DLDS.Flow.Positions.positions (d : Graph) : List DLDS.Search.AuthorizedPositions.Position</code><span class="sep"></span><code class="docstring">The positions of a graph: the three global checks, one production check per listed vertex, and one closure check per listed vertex without consumers. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+          </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28">i<span class="hover-info"><code>DLDS.Search.AuthorizedPositions.Position</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">∈</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.Positions.positions">DLDS.Flow.Positions.positions<span class="hover-info"><code>DLDS.Flow.Positions.positions (d : Graph) : List DLDS.Search.AuthorizedPositions.Position</code><span class="sep"></span><code class="docstring">The positions of a graph: the three global checks, one production check per listed vertex, and one closure check per listed vertex without consumers. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
             </span><span class="const token" data-binding="const-DLDS.Flow.Positions.check">DLDS.Flow.Positions.check<span class="hover-info"><code>DLDS.Flow.Positions.check (k : DLDS.Flow.Kernel) (d : Graph) (c : DLDS.Flow.Certificate) :
   DLDS.Search.AuthorizedPositions.Position → Bool</code><span class="sep"></span><code class="docstring">The check at one position. A production check compares the stored row of the vertex with its expected row. A closure check requires the stored row of the root to be nonempty with every route closed. </code></span></span><span class="inter-text">
                 </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.kernel">DLDS.Flow.ProductionRows.kernel<span class="hover-info"><code>DLDS.Flow.ProductionRows.kernel (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Flow.Kernel</code><span class="sep"></span><code class="docstring">The step of a table, with the proof that it reads only the rows of the premises. </code></span></span><span class="inter-text">
-                  </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.productions">DLDS.Flow.productions<span class="hover-info"><code>DLDS.Flow.productions (g : Graph) : DLDS.Flow.ProductionList</code><span class="sep"></span><code class="docstring">Include all available addressed seeds on derived rows. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-                </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1765">c<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1770">i<span class="hover-info"><code>DLDS.Search.AuthorizedPositions.Position</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
+                  </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.productions">DLDS.Flow.productions<span class="hover-info"><code>DLDS.Flow.productions (g : Graph) : DLDS.Flow.ProductionList</code><span class="sep"></span><code class="docstring">Include all available addressed seeds on derived rows. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+                </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.23">c<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28">i<span class="hover-info"><code>DLDS.Search.AuthorizedPositions.Position</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 ```
@@ -7410,7 +7405,7 @@ Conventions for notations in identifiers:
               </span><span class="const token" data-binding="const-Bool.true">true<span class="hover-info"><code>Bool.true : Bool</code><span class="sep"></span><code class="docstring">The Boolean value `true`, not to be confused with the proposition `True`. </code></span></span></pre></div>
                           <div class="narrow-only">
                             <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.NonHamiltonicity.no_cycle_iff_checks</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1761">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.19">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
     </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph">DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph : Type</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-Not">¬<span class="hover-info"><code>Not (a : Prop) : Prop</code><span class="sep"></span><code class="docstring">`Not p`, or `¬p`, is the negation of `p`. It is defined to be `p → False`,
 so if your goal is `¬p` you can use `intro h` to turn the goal into
@@ -7423,7 +7418,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `¬` in identifiers is `not`.</code></span></span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle">DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.HasHamiltonianCycle
   (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Prop</code></span></span><span class="inter-text">
-        </span><span class="var token" data-binding="var-_uniq.1761">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
+        </span><span class="var token" data-binding="var-_uniq.19">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Iff">↔<span class="hover-info"><code>Iff (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">If and only if, or logical bi-implication. `a ↔ b` means that `a` implies `b` and vice versa.
 By `propext`, this implies that `a` and `b` are equal and hence any expression involving `a`
 is equivalent to the corresponding expression with `b` instead.
 
@@ -7433,9 +7428,9 @@ Conventions for notations in identifiers:
  * The recommended spelling of `↔` in identifiers is `iff`.
 
  * The recommended spelling of `&lt;-&gt;` in identifiers is `iff` (prefer `↔` over `&lt;-&gt;`).</code></span></span><span class="inter-text">
-    </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1764">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1765">c<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.22">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.23">c<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
       </span><span class="const token" data-binding="const-DLDS.Compression.HorizontalCompressionInput.RootAt">DLDS.Compression.HorizontalCompressionInput.RootAt<span class="hover-info"><code>DLDS.Compression.HorizontalCompressionInput.RootAt (d : Graph) (root : Vertex) : Prop</code></span></span><span class="inter-text">
-          </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1764">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
+          </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.22">r<span class="hover-info"><code>Vertex</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
 constructed and destructed like a pair: if `ha : a` and `hb : b` then
 `⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.
 
@@ -7445,7 +7440,7 @@ Conventions for notations in identifiers:
  * The recommended spelling of `∧` in identifiers is `and`.
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
-        </span><span class="var token" data-binding="var-_uniq.1764">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
+        </span><span class="var token" data-binding="var-_uniq.22">r<span class="hover-info"><code>Vertex</code></span></span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Vertex.FORMULA">FORMULA<span class="hover-info"><code>Vertex.FORMULA (self : Vertex) : Formula</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 ```
@@ -7476,7 +7471,7 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `=` in identifiers is `eq`.</code></span></span><span class="inter-text">
             </span><span class="const token" data-binding="const-DLDS.NonHamiltonicity.schemaFormula">DLDS.NonHamiltonicity.schemaFormula<span class="hover-info"><code>DLDS.NonHamiltonicity.schemaFormula (g : DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph) : Formula</code><span class="sep"></span><code class="docstring">The formula of a graph: its hypotheses chained into the atom `q`. </code></span></span><span class="inter-text">
-              </span><span class="var token" data-binding="var-_uniq.1761">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
+              </span><span class="var token" data-binding="var-_uniq.19">g<span class="hover-info"><code>DLDS.NonHamiltonicity.HamiltonianContext.Positional.Graph</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-And">∧<span class="hover-info"><code>And (a b : Prop) : Prop</code><span class="sep"></span><code class="docstring">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be
 constructed and destructed like a pair: if `ha : a` and `hb : b` then
 `⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.
 
@@ -7487,15 +7482,15 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `/\` in identifiers is `and` (prefer `∧` over `/\`).</code></span></span><span class="inter-text">
           </span><span class="unknown token" data-binding="">∀</span><span class="inter-text">
-            </span><span class="var token" data-binding="var-_uniq.1770">i<span class="hover-info"><code>DLDS.Search.AuthorizedPositions.Position</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">∈</span><span class="inter-text">
+            </span><span class="var token" data-binding="var-_uniq.28">i<span class="hover-info"><code>DLDS.Search.AuthorizedPositions.Position</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">∈</span><span class="inter-text">
               </span><span class="const token" data-binding="const-DLDS.Flow.Positions.positions">DLDS.Flow.Positions.positions<span class="hover-info"><code>DLDS.Flow.Positions.positions (d : Graph) : List DLDS.Search.AuthorizedPositions.Position</code><span class="sep"></span><code class="docstring">The positions of a graph: the three global checks, one production check per listed vertex, and one closure check per listed vertex without consumers. </code></span></span><span class="inter-text">
-                </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
+                </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">,</span><span class="inter-text">
             </span><span class="const token" data-binding="const-DLDS.Flow.Positions.check">DLDS.Flow.Positions.check<span class="hover-info"><code>DLDS.Flow.Positions.check (k : DLDS.Flow.Kernel) (d : Graph) (c : DLDS.Flow.Certificate) :
   DLDS.Search.AuthorizedPositions.Position → Bool</code><span class="sep"></span><code class="docstring">The check at one position. A production check compares the stored row of the vertex with its expected row. A closure check requires the stored row of the root to be nonempty with every route closed. </code></span></span><span class="inter-text">
                 </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.kernel">DLDS.Flow.ProductionRows.kernel<span class="hover-info"><code>DLDS.Flow.ProductionRows.kernel (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Flow.Kernel</code><span class="sep"></span><code class="docstring">The step of a table, with the proof that it reads only the rows of the premises. </code></span></span><span class="inter-text">
                   </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.productions">DLDS.Flow.productions<span class="hover-info"><code>DLDS.Flow.productions (g : Graph) : DLDS.Flow.ProductionList</code><span class="sep"></span><code class="docstring">Include all available addressed seeds on derived rows. </code></span></span><span class="inter-text">
-                    </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-                </span><span class="var token" data-binding="var-_uniq.1763">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1765">c<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1770">i<span class="hover-info"><code>DLDS.Search.AuthorizedPositions.Position</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
+                    </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+                </span><span class="var token" data-binding="var-_uniq.21">d<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.23">c<span class="hover-info"><code>DLDS.Flow.Certificate</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28">i<span class="hover-info"><code>DLDS.Search.AuthorizedPositions.Position</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 ```

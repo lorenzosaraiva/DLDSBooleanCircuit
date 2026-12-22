@@ -2393,6 +2393,33 @@ html[data-bp-style="bold"] .bp_wrapper div.proof_content {
 .bp_inline_preview_panel[data-bp-preview-mode="hover"] .bp_inline_preview_panel_close {
   display: none;
 }
+</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+main .bp_content pre, main .bp_code_panel pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* The first line of each result already carries its thesis reference. */
+.bp_heading:has(> .bp_heading_title_row_statement), .bp_code_summary_label {
+  display: none;
+}
+
+/* Keep displayed formulas within the result on narrow screens. */
+.bp_content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 </style><style>.bp_summary {
   margin-top: 1rem;
 }
@@ -3728,21 +3755,6 @@ html[data-bp-style="bold"] .bp_graph_legend_swatch {
     right: 0;
     width: auto;
   }
-}
-</style><style>main, .content-wrapper, .bp_wrapper, .bp_content, .bp_code_panel {
-  min-width: 0;
-  box-sizing: border-box;
-}
-.bp_wrapper, .bp_content, .bp_code_panel, .bp_code_block {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-main .bp_content pre, main .bp_code_panel pre {
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  overflow-wrap: normal;
 }
 </style><script>
       (function () {
@@ -6572,6 +6584,37 @@ window.onload = () => {
   };
 })();</script>
     <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    const resolvePrelude = (node) => {
+        const table =
+            window.bpTexPreludeTable && typeof window.bpTexPreludeTable === "object"
+                ? window.bpTexPreludeTable
+                : {};
+        const preludeId = (node.getAttribute("data-bp-tex-prelude-id") || "").trim();
+        if (preludeId && typeof table[preludeId] === "string") {
+            return table[preludeId].trim();
+        }
+        const fallback = (node.getAttribute("data-bp-tex-prelude") || "").trim();
+        return fallback;
+    };
+    const renderMath = (node, displayMode) => {
+        const tex = node.textContent || "";
+        const prelude = resolvePrelude(node);
+        const renderInput = prelude ? `${prelude}\n${tex}` : tex;
+        katex.render(renderInput, node, { throwOnError: false, displayMode });
+        node.setAttribute("data-bp-math-rendered", "1");
+    };
+    for (const m of document.querySelectorAll(".bp_math.inline")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, false);
+    }
+    for (const m of document.querySelectorAll(".bp_math.display")) {
+        if (m.getAttribute("data-bp-math-rendered") === "1") continue;
+        renderMath(m, true);
+    }
+});
+</script>
+    <script>
       (function () {
   function openFromHash() {
     if (!window.location.hash) return;
@@ -6590,6 +6633,8 @@ window.onload = () => {
   }
   window.addEventListener("hashchange", openFromHash);
 })();</script>
+    <script>
+      window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script>
     <script>
       (function () {
   function bindSummaryPreview(root) {
@@ -6896,16 +6941,18 @@ window.onload = () => {
           <section>
             <h1>
               Measured resources<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=Deduction-graphs--Verification-and-proof-search--Measured-resources" title="Permalink">🔗</a></span></h1>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-c10bc72c0bb4f134»" id="--informal-preview-_FLQQ_d-c10bc72c0bb4f134_FLQQ_--statement">
+            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«Section 5.6»" id="--informal-preview-_FLQQ_Section-5___6_FLQQ_--statement">
               <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
                 <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-c10bc72c0bb4f134»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">3.1</span></div>
+                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«Section 5.6»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">3.1</span></div>
                 <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-c10bc72c0bb4f134»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Section 5.6»" tabindex="0" role="button" aria-label="Lean declarations (all present: 2/2)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 2/2)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002ECircuit-002EgateCount-005Feq" data-bp-preview-title="DLDS.Flow.Circuit.gateCount_eq" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Circuit.gateCount_eq"><a href="Verification-and-proof-search/Measured-resources/#--informal-external-decl-_FLQQ_d-c10bc72c0bb4f134_FLQQ_-DLDS___Flow___Circuit___gateCount_eq"><code>DLDS.Flow.Circuit.gateCount_eq</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002ECircuit-002EgateCount-005Feq" data-bp-preview-title="DLDS.Flow.Circuit.gateCount_eq" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Circuit.gateCount_eq"><a href="Verification-and-proof-search/Measured-resources/#--informal-external-decl-_FLQQ_Section-5___6_FLQQ_-DLDS___Flow___Circuit___gateCount_eq"><code>DLDS.Flow.Circuit.gateCount_eq</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002ECircuit-002EwireCount-005Feq" data-bp-preview-title="DLDS.Flow.Circuit.wireCount_eq" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Circuit.wireCount_eq"><a href="Verification-and-proof-search/Measured-resources/#--informal-external-decl-_FLQQ_Section-5___6_FLQQ_-DLDS___Flow___Circuit___wireCount_eq"><code>DLDS.Flow.Circuit.wireCount_eq</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6917,7 +6964,9 @@ window.onload = () => {
                 </div>
               <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
                 <p>
-                  Section 5.6</p>
+                  <strong>Section 5.6</strong></p>
+                <p>
+                  The number of gates and wires of the circuit of Theorem 5.3 is computed by functions that are proved equal to the size of the generated circuit, without building it.</p>
                 <p>
                   <code>DLDS.Flow.Circuit.gateCount_eq</code></p>
                 <pre> @DLDS.Flow.Circuit.gateCount_eq : ∀ {F : ℕ} (l : DLDS.Search.Circuit.Permitted.Layout F) (g : Graph)
@@ -6927,14 +6976,25 @@ window.onload = () => {
                   Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
                 <p>
                   <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/Circuit/CombinedPrograms/Counts.lean#L46">Lean source</a></p>
+                <p>
+                  <code>DLDS.Flow.Circuit.wireCount_eq</code></p>
+                <pre> @DLDS.Flow.Circuit.wireCount_eq : ∀ {F : ℕ} (l : DLDS.Search.Circuit.Permitted.Layout F) (g : Graph)
+  (tb : DLDS.Flow.ProductionRows.ProductionEntries),
+  DLDS.Flow.Circuit.wireCount l g tb = (DLDS.Flow.Circuit.program l g tb).wires
+</pre><p>
+                  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
+                <p>
+                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/Circuit/CombinedPrograms/Counts.lean#L52">Lean source</a></p>
                 </div>
               </div>
             <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">3.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-c10bc72c0bb4f134»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
+              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 2/2)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">3.1</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«Section 5.6»" tabindex="0" role="button" aria-label="Lean declarations (all present: 2/2)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 2 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">2 theorems</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
                           <div class="bp_code_hover_section">
                             <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
                               <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002ECircuit-002EgateCount-005Feq" data-bp-preview-title="DLDS.Flow.Circuit.gateCount_eq" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Circuit.gateCount_eq"><a href="Verification-and-proof-search/Measured-resources/#--informal-external-decl-_FLQQ_d-c10bc72c0bb4f134_FLQQ_-DLDS___Flow___Circuit___gateCount_eq"><code>DLDS.Flow.Circuit.gateCount_eq</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002ECircuit-002EgateCount-005Feq" data-bp-preview-title="DLDS.Flow.Circuit.gateCount_eq" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Circuit.gateCount_eq"><a href="Verification-and-proof-search/Measured-resources/#--informal-external-decl-_FLQQ_Section-5___6_FLQQ_-DLDS___Flow___Circuit___gateCount_eq"><code>DLDS.Flow.Circuit.gateCount_eq</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
+                              <li class="bp_code_decl_item">
+                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002ECircuit-002EwireCount-005Feq" data-bp-preview-title="DLDS.Flow.Circuit.wireCount_eq" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Circuit.wireCount_eq"><a href="Verification-and-proof-search/Measured-resources/#--informal-external-decl-_FLQQ_Section-5___6_FLQQ_-DLDS___Flow___Circuit___wireCount_eq"><code>DLDS.Flow.Circuit.wireCount_eq</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
                               </ul>
                             </div>
                           </div>
@@ -6943,7 +7003,7 @@ window.onload = () => {
                           <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
                         <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
                         </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-c10bc72c0bb4f134_FLQQ_-DLDS___Flow___Circuit___gateCount_eq">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Section-5___6_FLQQ_-DLDS___Flow___Circuit___gateCount_eq">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.Flow.Circuit.gateCount_eq" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
@@ -7060,70 +7120,21 @@ Examples:
                     <div class="bp_external_decl_meta bp_external_decl_rendered_meta">
                       <span class="bp_external_status_badge bp_external_decl_footer_status bp_external_decl_ok">complete</span></div>
                     </li>
-                  </ul>
-                </details></div>
-            <div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="«d-a91ed4a623a118c1»" id="--informal-preview-_FLQQ_d-a91ed4a623a118c1_FLQQ_--statement">
-              <div class="bp_heading bp_kind_theorem_heading theorem_thmheading">
-                <div class="bp_heading_title_row bp_heading_title_row_statement">
-                  <span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="«d-a91ed4a623a118c1»">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">3.2</span></div>
-                <div class="bp_extras thm_header_extras">
-                  <span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-a91ed4a623a118c1»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="Lean declarations (all present: 1/1)"><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002ECircuit-002EwireCount-005Feq" data-bp-preview-title="DLDS.Flow.Circuit.wireCount_eq" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Circuit.wireCount_eq"><a href="Verification-and-proof-search/Measured-resources/#--informal-external-decl-_FLQQ_d-a91ed4a623a118c1_FLQQ_-DLDS___Flow___Circuit___wireCount_eq"><code>DLDS.Flow.Circuit.wireCount_eq</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span><span class="bp_extra_slot bp_extra_slot_used_by"><span class="bp_used_by_chip bp_used_by_chip_empty" title="No reverse dependencies">used by 0</span></span></div>
-                </div>
-              <div class="bp_content bp_kind_theorem_content theorem_thmcontent">
-                <p>
-                  Section 5.6</p>
-                <p>
-                  <code>DLDS.Flow.Circuit.wireCount_eq</code></p>
-                <pre> @DLDS.Flow.Circuit.wireCount_eq : ∀ {F : ℕ} (l : DLDS.Search.Circuit.Permitted.Layout F) (g : Graph)
-  (tb : DLDS.Flow.ProductionRows.ProductionEntries),
-  DLDS.Flow.Circuit.wireCount l g tb = (DLDS.Flow.Circuit.program l g tb).wires
-</pre><p>
-                  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
-                <p>
-                  <a href="https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/Circuit/CombinedPrograms/Counts.lean#L52">Lean source</a></p>
-                </div>
-              </div>
-            <div class="bp_wrapper bp_code_panel_wrapper">
-              <details class="bp_code_block bp_code_panel"><summary class="bp_heading lemma_thmheading" title="Lean declarations (all present: 1/1)"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Code for Theorem</span><span class="bp_label lemma_thmlabel bp_code_summary_label">3.2</span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="«d-a91ed4a623a118c1»" tabindex="0" role="button" aria-label="Lean declarations (all present: 1/1)"><span class="bp_external_status_badge bp_external_status_badge_summary bp_external_status_ok" title="Lean declarations: all 1 present"><span class="bp_external_status_icon bp_external_status_ok">●</span><span class="bp_external_status_badge_text">1 theorem</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content">
-                          <div class="bp_code_hover_section">
-                            <span class="bp_code_hover_label">Associated Lean declarations</span><ul class="bp_code_hover_list">
-                              <li class="bp_code_decl_item">
-                                <span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002EDLDS-002EFlow-002ECircuit-002EwireCount-005Feq" data-bp-preview-title="DLDS.Flow.Circuit.wireCount_eq" data-bp-preview-key="Informal.LeanCodePreview.DLDS.Flow.Circuit.wireCount_eq"><a href="Verification-and-proof-search/Measured-resources/#--informal-external-decl-_FLQQ_d-a91ed4a623a118c1_FLQQ_-DLDS___Flow___Circuit___wireCount_eq"><code>DLDS.Flow.Circuit.wireCount_eq</code></a></span></span><span class="bp_code_decl_status bp_code_decl_status_ok">[complete]</span></li>
-                              </ul>
-                            </div>
-                          </div>
-                        </template><aside class="bp_code_summary_preview_panel bp_preview_panel" data-bp-preview-mode="hover" data-bp-preview-placement="anchored" hidden=""><div class="bp_code_summary_preview_header bp_preview_panel_header">
-                          <div class="bp_code_summary_preview_title bp_preview_panel_title"></div>
-                          <button type="button" class="bp_code_summary_preview_close bp_preview_panel_close" aria-label="Close Lean summary preview">Close</button></div>
-                        <div class="bp_code_summary_preview_body bp_preview_panel_body"></div>
-                        </aside></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list">
-                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_d-a91ed4a623a118c1_FLQQ_-DLDS___Flow___Circuit___wireCount_eq">
+                  <li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-_FLQQ_Section-5___6_FLQQ_-DLDS___Flow___Circuit___wireCount_eq">
                     <div class="bp_external_decl_rendered">
                       <div class="declaration decl theorem" data-decl="DLDS.Flow.Circuit.wireCount_eq" data-kind="theorem">
                         <div class="bp_external_decl_signature_wrap">
                           <div class="wide-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Flow.Circuit.wireCount_eq</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.893">F<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Flow.Circuit.wireCount_eq</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.22">F<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
 
 This type is special-cased by both the kernel and the compiler, and overridden with an efficient
 implementation. Both use a fast arbitrary-precision arithmetic library (usually
 [GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.
 </code></span></span><span class="unknown token" data-binding="">}</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.895">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Search.Circuit.Permitted.Layout">DLDS.Search.Circuit.Permitted.Layout<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout (F : ℕ) : Type</code><span class="sep"></span><code class="docstring">Capacities and a finite metadata dictionary, independent of route values. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.893">F<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.896">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.897">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.ProductionEntries">DLDS.Flow.ProductionRows.ProductionEntries<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries : Type</code><span class="sep"></span><code class="docstring">A table of rule applications: pairs of a vertex and a rule application at that vertex. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.24">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Search.Circuit.Permitted.Layout">DLDS.Search.Circuit.Permitted.Layout<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout (F : ℕ) : Type</code><span class="sep"></span><code class="docstring">Capacities and a finite metadata dictionary, independent of route values. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.22">F<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.25">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.26">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.ProductionEntries">DLDS.Flow.ProductionRows.ProductionEntries<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries : Type</code><span class="sep"></span><code class="docstring">A table of rule applications: pairs of a vertex and a rule application at that vertex. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-DLDS.Flow.Circuit.wireCount">DLDS.Flow.Circuit.wireCount<span class="hover-info"><code>DLDS.Flow.Circuit.wireCount {F : ℕ} (l : DLDS.Search.Circuit.Permitted.Layout F) (g : Graph)
-  (tb : DLDS.Flow.ProductionRows.ProductionEntries) : ℕ</code><span class="sep"></span><code class="docstring">Each Boolean instruction introduces one work wire, followed by the target. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.895">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.896">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.897">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
+  (tb : DLDS.Flow.ProductionRows.ProductionEntries) : ℕ</code><span class="sep"></span><code class="docstring">Each Boolean instruction introduces one work wire, followed by the target. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.25">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 ```
@@ -7154,22 +7165,22 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `=` in identifiers is `eq`.</code></span></span><span class="inter-text">
     </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.Circuit.program">DLDS.Flow.Circuit.program<span class="hover-info"><code>DLDS.Flow.Circuit.program {F : ℕ} (l : DLDS.Search.Circuit.Permitted.Layout F) (graph : Graph)
-  (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Search.Circuit.Shared.Program l.inputs</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.895">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.896">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.897">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.Search.Circuit.Shared.Program.wires">wires<span class="hover-info"><code>DLDS.Search.Circuit.Shared.Program.wires {n : ℕ} (program : DLDS.Search.Circuit.Shared.Program n) : ℕ</code></span></span></pre></div>
+  (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Search.Circuit.Shared.Program l.inputs</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.25">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.Search.Circuit.Shared.Program.wires">wires<span class="hover-info"><code>DLDS.Search.Circuit.Shared.Program.wires {n : ℕ} (program : DLDS.Search.Circuit.Shared.Program n) : ℕ</code></span></span></pre></div>
                           <div class="narrow-only">
-                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Flow.Circuit.wireCount_eq</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.893">F<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
+                            <pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="unknown token" data-binding="">DLDS.Flow.Circuit.wireCount_eq</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.22">F<span class="hover-info"><code>ℕ</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat">ℕ<span class="hover-info"><code>Nat : Type</code><span class="sep"></span><code class="docstring">The natural numbers, starting at zero.
 
 This type is special-cased by both the kernel and the compiler, and overridden with an efficient
 implementation. Both use a fast arbitrary-precision arithmetic library (usually
 [GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.
 </code></span></span><span class="unknown token" data-binding="">}</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.895">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.24">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
     </span><span class="const token" data-binding="const-DLDS.Search.Circuit.Permitted.Layout">DLDS.Search.Circuit.Permitted.Layout<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout (F : ℕ) : Type</code><span class="sep"></span><code class="docstring">Capacities and a finite metadata dictionary, independent of route values. </code></span></span><span class="inter-text">
-      </span><span class="var token" data-binding="var-_uniq.893">F<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.896">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.897">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+      </span><span class="var token" data-binding="var-_uniq.22">F<span class="hover-info"><code>ℕ</code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.25">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Graph">Graph<span class="hover-info"><code>Graph : Type</code><span class="sep"></span><code class="docstring">A DLDS: its vertices, deduction edges and ancestor edges, as lists. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.26">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
     </span><span class="const token" data-binding="const-DLDS.Flow.ProductionRows.ProductionEntries">DLDS.Flow.ProductionRows.ProductionEntries<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries : Type</code><span class="sep"></span><code class="docstring">A table of rule applications: pairs of a vertex and a rule application at that vertex. </code></span></span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
   </span><span class="const token" data-binding="const-DLDS.Flow.Circuit.wireCount">DLDS.Flow.Circuit.wireCount<span class="hover-info"><code>DLDS.Flow.Circuit.wireCount {F : ℕ} (l : DLDS.Search.Circuit.Permitted.Layout F) (g : Graph)
-  (tb : DLDS.Flow.ProductionRows.ProductionEntries) : ℕ</code><span class="sep"></span><code class="docstring">Each Boolean instruction introduces one work wire, followed by the target. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.895">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.896">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.897">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
+  (tb : DLDS.Flow.ProductionRows.ProductionEntries) : ℕ</code><span class="sep"></span><code class="docstring">Each Boolean instruction introduces one work wire, followed by the target. </code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.25">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq">=<span class="hover-info"><code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class="sep"></span><code class="docstring">The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 ```
@@ -7200,8 +7211,8 @@ Conventions for notations in identifiers:
 
  * The recommended spelling of `=` in identifiers is `eq`.</code></span></span><span class="inter-text">
     </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-DLDS.Flow.Circuit.program">DLDS.Flow.Circuit.program<span class="hover-info"><code>DLDS.Flow.Circuit.program {F : ℕ} (l : DLDS.Search.Circuit.Permitted.Layout F) (graph : Graph)
-  (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Search.Circuit.Shared.Program l.inputs</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.895">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.896">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text">
-        </span><span class="var token" data-binding="var-_uniq.897">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.Search.Circuit.Shared.Program.wires">wires<span class="hover-info"><code>DLDS.Search.Circuit.Shared.Program.wires {n : ℕ} (program : DLDS.Search.Circuit.Shared.Program n) : ℕ</code></span></span></pre></div>
+  (productionList : DLDS.Flow.ProductionRows.ProductionEntries) : DLDS.Search.Circuit.Shared.Program l.inputs</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24">l<span class="hover-info"><code>DLDS.Search.Circuit.Permitted.Layout F</code></span></span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.25">g<span class="hover-info"><code>Graph</code></span></span><span class="inter-text">
+        </span><span class="var token" data-binding="var-_uniq.26">tb<span class="hover-info"><code>DLDS.Flow.ProductionRows.ProductionEntries</code></span></span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-DLDS.Search.Circuit.Shared.Program.wires">wires<span class="hover-info"><code>DLDS.Search.Circuit.Shared.Program.wires {n : ℕ} (program : DLDS.Search.Circuit.Shared.Program n) : ℕ</code></span></span></pre></div>
                           </div>
                         <div class="bp_external_decl_body"></div>
                         </div>
