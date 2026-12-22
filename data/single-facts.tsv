@@ -1,0 +1,5 @@
+input	passed	tested	inputs_passing
+complete addresses	5251	5251	All public input groups
+rewritten graph accepted and unchanged	11	11	E3 | K2+K1 | P3 | E4 | K2+2K1 | 2K2 | P3+K1 | P4 | K1,3 | K3+K1 | Paw
+distinct level and formula	34	34	registered-E3 | registered-K2_K1 | registered-E4 | positional-E3 | covering-E3 | registered-P3 | positional-K2_K1 | registered-K2_2K1 | covering-K2_K1 | five-000 | positional-P3 | covering-P3 | registered-2K2 | five-001 | registered-P3_K1 | five-014 | positional-E4 | covering-E4 | positional-K2_2K1 | covering-K2_2K1 | five-003 | positional-2K2 | covering-2K2 | registered-P4 | registered-K3_K1 | registered-K1_3 | covering-P3_K1 | positional-P4 | covering-P4 | positional-K1_3 | positional-K3_K1 | covering-K1_3 | covering-K3_K1 | registered-paw
+generated tree equals stored tree	11	11	E3 | K2+K1 | P3 | E4 | K2+2K1 | 2K2 | P3+K1 | P4 | K1,3 | K3+K1 | Paw

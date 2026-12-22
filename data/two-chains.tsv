@@ -1,0 +1,7 @@
+input	nodes	routes	longest	filtered_routes	filtered_longest	maxEntries
+1	27	38	4	38	4	6
+2	44	72	8	68	6	8
+3	61	120	16	98	6	12
+4	78	196	32	128	6	20
+5	95	328	64	158	6	36
+6	112	572	128	188	6	68

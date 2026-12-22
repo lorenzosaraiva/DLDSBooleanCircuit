@@ -1,0 +1,22 @@
+name = "DLDSBooleanCircuit"
+defaultTargets = ["DLDS", "measure"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "ea71955753b9f53d3a012430ad4f79fe9093fae8"
+
+[[lean_lib]]
+name = "DLDS"
+srcDir = "src"
+moreLeanArgs = ["-DmaxHeartbeats=8000000"]
+
+[[lean_lib]]
+name = "Measurements"
+srcDir = "src"
+globs = ["Measurements.+"]
+
+[[lean_exe]]
+name = "measure"
+root = "Measurements.Main"
+srcDir = "src"

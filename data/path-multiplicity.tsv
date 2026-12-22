@@ -1,0 +1,34 @@
+input	multiplicity
+E3	0
+K2+K1	1
+P3	1
+E4	0
+K2+2K1	1
+2K2	1
+P3+K1	1
+P4	1
+K1,3	1
+K3+K1	1
+Paw	3
+E5	0
+K2+3K1	1
+P3+2K1	2
+2K2+K1	1
+P5	2
+sharing 0	0
+sharing 1	0
+sharing 2	0
+sharing 3	1
+sharing 4	1
+sharing 5	1
+chain 0	0
+chain 1	1
+chain 2	1
+chain 3	1
+chain 4	1
+chain 5	1
+chain 6	1
+clique 0	0
+clique 1	0
+clique 2	1
+clique 3	1
