@@ -12,8 +12,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-c10bc72c0bb4f134" (lean := "DLDS.Flow.Circuit.gateCount_eq")
-Section 5.6
+:::theorem "Section 5.6" (lean := "DLDS.Flow.Circuit.gateCount_eq, DLDS.Flow.Circuit.wireCount_eq")
+*Section 5.6*
+
+The number of gates and wires of the circuit of Theorem 5.3 is computed by functions that are proved equal to the size of the generated circuit, without building it.
 
 `DLDS.Flow.Circuit.gateCount_eq`
 
@@ -26,10 +28,6 @@ Section 5.6
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/Circuit/CombinedPrograms/Counts.lean#L46)
-:::
-
-:::theorem "d-a91ed4a623a118c1" (lean := "DLDS.Flow.Circuit.wireCount_eq")
-Section 5.6
 
 `DLDS.Flow.Circuit.wireCount_eq`
 
@@ -42,4 +40,5 @@ Section 5.6
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/Circuit/CombinedPrograms/Counts.lean#L52)
+
 :::

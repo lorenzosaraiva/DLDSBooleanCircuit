@@ -13,3 +13,15 @@ main .bp_content pre, main .bp_code_panel pre {
   white-space: pre;
   overflow-wrap: normal;
 }
+
+/* The first line of each result already carries its thesis reference. */
+.bp_heading:has(> .bp_heading_title_row_statement), .bp_code_summary_label {
+  display: none;
+}
+
+/* Keep displayed formulas within the result on narrow screens. */
+.bp_content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

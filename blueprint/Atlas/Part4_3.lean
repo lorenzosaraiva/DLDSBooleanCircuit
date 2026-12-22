@@ -18,8 +18,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-a53956905ca07636" (lean := "DLDS.NonHamiltonicity.schema_tree_flow_witness")
-Theorem 7.6 The generated witness
+:::theorem "Theorem 7.6. The generated witness" (lean := "DLDS.NonHamiltonicity.schema_tree_flow_witness, DLDS.NonHamiltonicity.schema_order_nodes, DLDS.NonHamiltonicity.schema_node_upper")
+*Theorem 7.6. The generated witness*
+
+For every graph $`G` on $`n` vertices without a Hamiltonian cycle, the generated witness satisfies Flow, has a unique root, and that root carries $`\alpha_G`. Its tree has height at most $`(n+3)^{2}+4+3n^{3}+3n` and at most $`7(n+2)^{4}+3n^{3}+3n` distinct formulas. Its number of vertices is at least the number of path orderings of any set of fewer than $`n` vertices, and at most $`2^{(n+3)^{2}+5}+3n^{3}+3n`.
 
 `DLDS.NonHamiltonicity.schema_tree_flow_witness`
 
@@ -39,10 +41,6 @@ DLDS.NonHamiltonicity.schema_tree_flow_witness : ∀ (g : DLDS.NonHamiltonicity.
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/GraphCertificates.lean#L34)
-:::
-
-:::theorem "d-4b8e381ed6756a4e" (lean := "DLDS.NonHamiltonicity.schema_order_nodes")
-Theorem 7.6 The generated witness
 
 `DLDS.NonHamiltonicity.schema_order_nodes`
 
@@ -60,10 +58,6 @@ DLDS.NonHamiltonicity.schema_order_nodes : ∀ (edge : ℕ → ℕ → Bool) (n 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/Counting.lean#L51)
-:::
-
-:::theorem "d-d3b7b432b7225eb5" (lean := "DLDS.NonHamiltonicity.schema_node_upper")
-Theorem 7.6 The generated witness
 
 `DLDS.NonHamiltonicity.schema_node_upper`
 
@@ -77,10 +71,13 @@ DLDS.NonHamiltonicity.schema_node_upper : ∀ (edge : ℕ → ℕ → Bool) (n :
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/Counting.lean#L68)
+
 :::
 
-:::theorem "d-61e61760438793c6" (lean := "DLDS.NonHamiltonicity.schema_clique_factorial_nodes")
-Corollary 7.7
+:::theorem "Corollary 7.7" (lean := "DLDS.NonHamiltonicity.schema_clique_factorial_nodes")
+*Corollary 7.7*
+
+For the graph formed by a clique on $`k` vertices and one isolated vertex, the generated witness has at least $`k!` vertices.
 
 `DLDS.NonHamiltonicity.schema_clique_factorial_nodes`
 
@@ -93,10 +90,13 @@ DLDS.NonHamiltonicity.schema_clique_factorial_nodes : ∀ (k : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/Counting.lean#L60)
+
 :::
 
-:::theorem "d-dd4fd41cd3169871" (lean := "DLDS.NonHamiltonicity.schema_empty_nodes")
-Theorem 7.8 Polynomial witnesses on two families
+:::theorem "Theorem 7.8. Polynomial witnesses on two families" (lean := "DLDS.NonHamiltonicity.schema_empty_nodes, DLDS.NonHamiltonicity.schema_path_nodes, DLDS.NonHamiltonicity.schema_empty_certificate, DLDS.NonHamiltonicity.schema_path_certificate")
+*Theorem 7.8. Polynomial witnesses on two families*
+
+For the graphs with no edge and for the paths, on $`n\geq 3` vertices, the generated witness has a number of vertices bounded by a polynomial in $`n`, of degree three and four respectively, and it has a certificate that passes every check, stores at most seven times as many routes as that bound, and has a length in bits bounded by a polynomial in $`n`.
 
 `DLDS.NonHamiltonicity.schema_empty_nodes`
 
@@ -110,10 +110,6 @@ DLDS.NonHamiltonicity.schema_empty_nodes : ∀ (n : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/Counting.lean#L90)
-:::
-
-:::theorem "d-742b0b549e321e9c" (lean := "DLDS.NonHamiltonicity.schema_path_nodes")
-Theorem 7.8 Polynomial witnesses on two families
 
 `DLDS.NonHamiltonicity.schema_path_nodes`
 
@@ -127,10 +123,6 @@ DLDS.NonHamiltonicity.schema_path_nodes : ∀ (n : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/Counting.lean#L108)
-:::
-
-:::theorem "d-d21a868a52147a30" (lean := "DLDS.NonHamiltonicity.schema_empty_certificate")
-Theorem 7.8 Polynomial witnesses on two families
 
 `DLDS.NonHamiltonicity.schema_empty_certificate`
 
@@ -152,10 +144,6 @@ DLDS.NonHamiltonicity.schema_empty_certificate : ∀ (n : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/FullTreeBounds.lean#L268)
-:::
-
-:::theorem "d-1760bfde5fcbd685" (lean := "DLDS.NonHamiltonicity.schema_path_certificate")
-Theorem 7.8 Polynomial witnesses on two families
 
 `DLDS.NonHamiltonicity.schema_path_certificate`
 
@@ -177,10 +165,13 @@ DLDS.NonHamiltonicity.schema_path_certificate : ∀ (n : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/FullTreeBounds.lean#L282)
+
 :::
 
-:::theorem "d-037142463ba3dd6c" (lean := "DLDS.NonHamiltonicity.Covering.derivable_iff")
-Section 7.4
+:::theorem "Section 7.4" (lean := "DLDS.NonHamiltonicity.Covering.derivable_iff, DLDS.NonHamiltonicity.Covering.valid_root")
+*Section 7.4*
+
+The equivalences of Theorem 7.5 hold for $`\alpha'_G` as well.
 
 `DLDS.NonHamiltonicity.Covering.derivable_iff`
 
@@ -193,10 +184,6 @@ DLDS.NonHamiltonicity.Covering.derivable_iff : ∀ (g : DLDS.NonHamiltonicity.Ha
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/CoveringProof/Equivalence.lean#L41)
-:::
-
-:::theorem "d-743b022cce317a5c" (lean := "DLDS.NonHamiltonicity.Covering.valid_root")
-Section 7.4
 
 `DLDS.NonHamiltonicity.Covering.valid_root`
 
@@ -211,10 +198,13 @@ DLDS.NonHamiltonicity.Covering.valid_root : ∀ (g : DLDS.NonHamiltonicity.Hamil
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/SchemaWitness/GraphCertificates.lean#L67)
+
 :::
 
-:::theorem "d-59bc9a54bd971904" (lean := "DLDS.NonHamiltonicity.Covering.isolated_proof")
-Theorem 7.9 Short proofs for a vertex of degree at most one
+:::theorem "Theorem 7.9. Short proofs for a vertex of degree at most one" (lean := "DLDS.NonHamiltonicity.Covering.isolated_proof, DLDS.NonHamiltonicity.Covering.leaf_proof, DLDS.NonHamiltonicity.Covering.isolated_certificate, DLDS.NonHamiltonicity.Covering.leaf_certificate")
+*Theorem 7.9. Short proofs for a vertex of degree at most one*
+
+Let $`G` be a graph on $`n` vertices. If $`G` has an isolated vertex, $`\alpha'_G` has a closed proof with at most $`3n^{3}+9n^{2}+9n+3` nodes. If $`G` has a vertex with exactly one neighbor, $`\alpha'_G` has a closed proof with at most $`12n^{3}+5n^{2}+9n+3` nodes. In both cases the tree is a witness, with a certificate that passes every check and whose length in bits is bounded by a polynomial in $`n`.
 
 `DLDS.NonHamiltonicity.Covering.isolated_proof`
 
@@ -231,10 +221,6 @@ DLDS.NonHamiltonicity.Covering.isolated_proof : ∀ (g : DLDS.NonHamiltonicity.H
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/CoveringProof/ShortTrees.lean#L129)
-:::
-
-:::theorem "d-0958abffb57d215c" (lean := "DLDS.NonHamiltonicity.Covering.leaf_proof")
-Theorem 7.9 Short proofs for a vertex of degree at most one
 
 `DLDS.NonHamiltonicity.Covering.leaf_proof`
 
@@ -252,10 +238,6 @@ DLDS.NonHamiltonicity.Covering.leaf_proof : ∀ (g : DLDS.NonHamiltonicity.Hamil
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/CoveringProof/ShortTrees.lean#L140)
-:::
-
-:::theorem "d-2ab18420038a6d01" (lean := "DLDS.NonHamiltonicity.Covering.isolated_certificate")
-Theorem 7.9 Short proofs for a vertex of degree at most one
 
 `DLDS.NonHamiltonicity.Covering.isolated_certificate`
 
@@ -286,10 +268,6 @@ DLDS.NonHamiltonicity.Covering.isolated_certificate : ∀ (g : DLDS.NonHamiltoni
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/CoveringProof/GraphCertificates.lean#L13)
-:::
-
-:::theorem "d-a7e84ade5aee7944" (lean := "DLDS.NonHamiltonicity.Covering.leaf_certificate")
-Theorem 7.9 Short proofs for a vertex of degree at most one
 
 `DLDS.NonHamiltonicity.Covering.leaf_certificate`
 
@@ -322,10 +300,13 @@ DLDS.NonHamiltonicity.Covering.leaf_certificate : ∀ (g : DLDS.NonHamiltonicity
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/CoveringProof/GraphCertificates.lean#L42)
+
 :::
 
-:::theorem "d-5ba580948a5da755" (lean := "DLDS.NonHamiltonicity.Covering.clique_witness_gap")
-Corollary 7.10
+:::theorem "Corollary 7.10" (lean := "DLDS.NonHamiltonicity.Covering.clique_witness_gap")
+*Corollary 7.10*
+
+For the graph formed by a clique on $`k` vertices and one isolated vertex, the proof of $`\alpha'_G` by enumeration of paths has at least $`k!` nodes, and $`\alpha'_G` has a closed proof with a number of nodes cubic in $`k`.
 
 `DLDS.NonHamiltonicity.Covering.clique_witness_gap`
 
@@ -344,4 +325,5 @@ DLDS.NonHamiltonicity.Covering.clique_witness_gap : ∀ (k : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/CoveringProof/Clique.lean#L91)
+
 :::

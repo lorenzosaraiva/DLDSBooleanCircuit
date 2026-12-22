@@ -12,8 +12,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-4f52a1959cee3aff" (lean := "DLDS.Flow.accepted_iff_no_failed_position")
-Theorem 5.1 Validity is the absence of a marked position
+:::theorem "Theorem 5.1. Validity is the absence of a marked position" (lean := "DLDS.Flow.accepted_iff_no_failed_position")
+*Theorem 5.1. Validity is the absence of a marked position*
+
+A certificate passes every check if and only if none of its positions is marked. Consequently, by Theorem 3.10, a certificate that does not establish $`\mathrm{Flow}(d)` has at least one marked position.
 
 `DLDS.Flow.accepted_iff_no_failed_position`
 
@@ -28,10 +30,13 @@ DLDS.Flow.accepted_iff_no_failed_position : ∀ (productionList : DLDS.Flow.Prod
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/ValidityResults.lean#L29)
+
 :::
 
-:::theorem "d-f329edea4cd21953" (lean := "DLDS.Flow.failed_check_rows")
-Proposition 5.2 A failed check depends only on the rows it reads
+:::theorem "Proposition 5.2. A failed check depends only on the rows it reads" (lean := "DLDS.Flow.failed_check_rows")
+*Proposition 5.2. A failed check depends only on the rows it reads*
+
+If the check at a position fails for a certificate $`c`, then it fails for every certificate that agrees with $`c` on the rows that the check reads. A production check reads at most one row more than the vertex has premises, and a discharge check reads one row. If the check reads $`r` rows, the certificates that agree with $`c` on them are $`A^{T-r}` in number, a fraction $`A^{-r}` of all certificates.
 
 `DLDS.Flow.failed_check_rows`
 
@@ -67,4 +72,5 @@ DLDS.Flow.failed_check_rows : ∀ (productionList : DLDS.Flow.ProductionList) (d
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/ValidityResults.lean#L35)
+
 :::

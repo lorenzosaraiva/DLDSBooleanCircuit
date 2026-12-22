@@ -13,8 +13,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-8ee5c629c189619b" (lean := "DLDS.NonHamiltonicity.generated_proof_iff")
-Theorem 7.3 The generator is correct
+:::theorem "Theorem 7.3. The generator is correct" (lean := "DLDS.NonHamiltonicity.generated_proof_iff")
+*Theorem 7.3. The generator is correct*
+
+For every graph $`G`, the generator returns a well-formed closed proof, whose hypotheses pass the check that they are hypotheses of $`\alpha_G`, if and only if $`G` has no Hamiltonian cycle.
 
 `DLDS.NonHamiltonicity.generated_proof_iff`
 
@@ -47,10 +49,13 @@ DLDS.NonHamiltonicity.generated_proof_iff : ∀ (g : DLDS.NonHamiltonicity.Hamil
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/PositionalProof/MissingClosure.lean#L73)
+
 :::
 
-:::theorem "d-1c1f906e70914abb" (lean := "DLDS.NonHamiltonicity.dimensions")
-Theorem 7.4 Dimensions of the generated proof
+:::theorem "Theorem 7.4. Dimensions of the generated proof" (lean := "DLDS.NonHamiltonicity.dimensions")
+*Theorem 7.4. Dimensions of the generated proof*
+
+For every graph on $`n` vertices, the generated proof has at most $`14(n+2)^{4}` distinct formulas and height at most $`7(n+2)^{4}+(n+3)^{2}+4`.
 
 `DLDS.NonHamiltonicity.dimensions`
 
@@ -63,4 +68,5 @@ DLDS.NonHamiltonicity.dimensions : ∀ (edge : ℕ → ℕ → Bool) (n : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NonHamiltonicity/PositionalProof/Dimensions.lean#L99)
+
 :::

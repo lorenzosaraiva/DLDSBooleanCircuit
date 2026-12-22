@@ -12,8 +12,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-b99b9d52484cc957" (lean := "DLDS.Compression.RuleCatalogue.catalogue_names")
-Table 4.1
+:::theorem "Table 4.1" (lean := "DLDS.Compression.RuleCatalogue.catalogue_names, DLDS.Compression.RuleCatalogue.unique_shapes")
+*Table 4.1*
+
+The rules of horizontal compression are cataloged by name: for each of the 38 names of the report there is one rule of the development, with its applicability test and its action, and the catalog is proved to contain exactly these names, with different names having different shapes.
 
 `DLDS.Compression.RuleCatalogue.catalogue_names`
 
@@ -36,10 +38,6 @@ DLDS.Compression.RuleCatalogue.catalogue_names : DLDS.Compression.RuleCatalogue.
 Axioms: none.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/RuleCatalogue/Rules.lean#L184)
-:::
-
-:::theorem "d-07fa5ef13257f1d6" (lean := "DLDS.Compression.RuleCatalogue.unique_shapes")
-Table 4.1
 
 `DLDS.Compression.RuleCatalogue.unique_shapes`
 
@@ -51,4 +49,5 @@ DLDS.Compression.RuleCatalogue.unique_shapes : (List.map DLDS.Compression.RuleCa
 Axioms: none.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/RuleCatalogue/Rules.lean#L224)
+
 :::

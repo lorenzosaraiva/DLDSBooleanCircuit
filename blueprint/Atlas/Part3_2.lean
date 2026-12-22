@@ -14,8 +14,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::definition "d-31aa1219f93d3235" (lean := "DLDS.Size.rewriteColours")
-Definition 6.6 Identifying redundant colors
+:::definition "Definition 6.6. Identifying redundant colors" (lean := "DLDS.Size.rewriteColours")
+*Definition 6.6. Identifying redundant colors*
+
+The _rewritten graph_ is obtained from the compressed graph by identifying, at each vertex, the colors of the outgoing edges that have the same target and the same dependency label, and renaming the colors in the ancestor paths accordingly.
 
 `DLDS.Size.rewriteColours`
 
@@ -26,10 +28,13 @@ DLDS.Size.rewriteColours : Graph → Graph
 Axioms: `propext`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/ColourClasses/CanonicalRewrite.lean#L21)
+
 :::
 
-:::theorem "d-7d73be3449be8cce" (lean := "DLDS.Compression.compress_rewritten_size")
-Theorem 6.7 Size of the rewritten graph
+:::theorem "Theorem 6.7. Size of the rewritten graph" (lean := "DLDS.Compression.compress_rewritten_size")
+*Theorem 6.7. Size of the rewritten graph*
+
+Let $`t` be a proof tree with $`N` distinct formulas, height $`H` and context width $`C`. Suppose that the compressed graph has at most $`(H+1)N` vertices, that every one of its deduction edges starts at a listed vertex, that the outgoing edges of each vertex have at most $`N` distinct targets, that the ancestor edges of the rewritten graph join listed vertices and carry paths of length at most $`H`, and that the rewritten graph has path multiplicity at most $`\mu`. Then the size of the rewritten graph is at most $$`B \;+\; B\,N\,(C+1)\,(N+4) \;+\; B^{2}\,\mu\,(H+2), \qquad B=(H+1)\,N.`
 
 `DLDS.Compression.compress_rewritten_size`
 
@@ -54,10 +59,13 @@ DLDS.Compression.compress_rewritten_size : ∀ (t : DLDS.NaturalDeduction.Tree) 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Geometry.lean#L180)
+
 :::
 
-:::theorem "d-5c5c39a064ebd267" (lean := "DLDS.Size.SharingFamily.compressed_path_multiplicity")
-Section 6.3, path multiplicity
+:::theorem "Section 6.3, path multiplicity" (lean := "DLDS.Size.SharingFamily.compressed_path_multiplicity")
+*Section 6.3, path multiplicity*
+
+The path multiplicity of the compressed graph of the sharing family is bounded by a polynomial in $`k`, for every $`k`.
 
 `DLDS.Size.SharingFamily.compressed_path_multiplicity`
 
@@ -70,4 +78,5 @@ DLDS.Size.SharingFamily.compressed_path_multiplicity : ∀ (k : ℕ),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Size/SharingFamily/PathMultiplicity.lean#L14)
+
 :::

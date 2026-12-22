@@ -13,8 +13,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-fc569977fd63030a" (lean := "DLDS.Flow.valid_iff_readings")
-Theorem 3.14 Validity and readings
+:::theorem "Theorem 3.14. Validity and readings" (lean := "DLDS.Flow.valid_iff_readings")
+*Theorem 3.14. Validity and readings*
+
+For every DLDS $`d`, $`\mathrm{Flow}(d)` holds if and only if $`d` is well formed, every root of $`d` has an accepted reading, and every accepted reading of a root is closed.
 
 `DLDS.Flow.valid_iff_readings`
 
@@ -27,10 +29,13 @@ DLDS.Flow.valid_iff_readings : ∀ (productionList : DLDS.Flow.ProductionList) (
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/ValidityResults.lean#L17)
+
 :::
 
-:::theorem "d-9aa4ddebae5f40d9" (lean := "DLDS.Flow.Readings.occurrence_iff")
-Proposition 3.15 Readings and routes
+:::theorem "Proposition 3.15. Readings and routes" (lean := "DLDS.Flow.Readings.occurrence_iff")
+*Proposition 3.15. Readings and routes*
+
+For every well-formed DLDS $`d` and every vertex $`v`, the routes computed by the accepted readings of $`v` are exactly the routes of $`\mathrm{Flow}(d,v)`.
 
 `DLDS.Flow.Readings.occurrence_iff`
 
@@ -46,4 +51,5 @@ DLDS.Flow.Readings.occurrence_iff : ∀ (productionList : DLDS.Flow.ProductionLi
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/Receiver/CombinedChecks/Views.lean#L33)
+
 :::

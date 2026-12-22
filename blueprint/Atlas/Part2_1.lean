@@ -13,8 +13,18 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-ca888fe61d0766dc" (lean := "DLDS.Flow.Circuit.program_correct")
-Theorem 5.3 The verification oracle
+:::theorem "Theorem 5.3. The verification oracle" (lean := "DLDS.Flow.Circuit.program_correct, DLDS.Flow.Circuit.oracle_xor, DLDS.Flow.Circuit.polynomial_resources")
+*Theorem 5.3. The verification oracle*
+
+For every compressed proof $`d` and every certificate $`c` that fit the
+
+encoding, the
+
+circuit generated from the local checks satisfies the following.
+
+1. It flips the target exactly when the check at the selected position fails, and it returns the index unchanged and the work wires to their initial values.
+2. It is built from reversible gates, so it defines a unitary operation.
+3. Its number of gates and of wires is bounded by a polynomial in the size of its encoded input: the graph, its productions and the certificate.
 
 `DLDS.Flow.Circuit.program_correct`
 
@@ -35,10 +45,6 @@ Theorem 5.3 The verification oracle
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/Circuit/CombinedPrograms/Oracle.lean#L85)
-:::
-
-:::theorem "d-c91afa88b0f733e8" (lean := "DLDS.Flow.Circuit.oracle_xor")
-Theorem 5.3 The verification oracle
 
 `DLDS.Flow.Circuit.oracle_xor`
 
@@ -65,10 +71,6 @@ Theorem 5.3 The verification oracle
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/Circuit/CombinedPrograms/Oracle.lean#L97)
-:::
-
-:::theorem "d-05d250fb6c871611" (lean := "DLDS.Flow.Circuit.polynomial_resources")
-Theorem 5.3 The verification oracle
 
 `DLDS.Flow.Circuit.polynomial_resources`
 
@@ -85,4 +87,5 @@ Theorem 5.3 The verification oracle
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Search/Circuit/CombinedPrograms/Polynomial.lean#L50)
+
 :::

@@ -3,15 +3,19 @@ import Atlas.Chapter1
 import Atlas.Chapter2
 import Atlas.Chapter3
 import Atlas.Chapter4
+import Atlas.Dependencies
 import VersoBlueprint.Commands.Graph
 import VersoBlueprint.Commands.Summary
 
 open Verso.Genre Verso.Genre.Manual Informal
 set_option maxRecDepth 32768
 
+set_option maxHeartbeats 1600000
+run_cmd Atlas.collectDependencies
+
 #doc (Manual) "Deduction graphs" =>
 
-The definitions and theorems of the Lean development, arranged by chapter and section of the thesis. Each entry gives its reference in the thesis, its statement in Lean, the axioms it depends on and a link to its source. The Summary lists all entries, and the Dependency graph shows which entries use which.
+The definitions and theorems of the thesis, arranged by its chapters and sections. Each entry states a result in words, as in the thesis, followed by its Lean declarations with their axioms and links to the source. The Summary lists all entries, and the Dependency graph shows which entries use which.
 
 {include 0 Atlas.Chapter0}
 {include 0 Atlas.Chapter1}

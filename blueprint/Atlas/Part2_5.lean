@@ -12,8 +12,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-6d4ae25631c2267a" (lean := "DLDS.Flow.Costed.checker_bound")
-Proposition 5.11 Checking is polynomial in what is supplied
+:::theorem "Proposition 5.11. Checking is polynomial in what is supplied" (lean := "DLDS.Flow.Costed.checker_bound")
+*Proposition 5.11. Checking is polynomial in what is supplied*
+
+An instrumented implementation of the checker returns the same verdict as the checker on every input and performs a number of elementary steps bounded by a polynomial of degree ten in the length of its input, with no assumption on how the input was produced.
 
 `DLDS.Flow.Costed.checker_bound`
 
@@ -25,4 +27,5 @@ DLDS.Flow.Costed.checker_bound : ∀ (p : Package),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Size/Cost/CombinedRoutesComplete.lean#L32)
+
 :::

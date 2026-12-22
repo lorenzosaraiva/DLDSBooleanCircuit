@@ -14,8 +14,10 @@ set_option maxRecDepth 32768
 number := false
 %%%
 
-:::theorem "d-b6903c697f514f9d" (lean := "DLDS.Compression.compress_compact_bit_bound")
-Section 6.5
+:::theorem "Section 6.5" (lean := "DLDS.Compression.compress_compact_bit_bound, DLDS.Compression.compress_compact_checker_bound")
+*Section 6.5*
+
+The length of a compressed proof written out with its certificate, and the number of steps of the checker on the two, are bounded in terms of the graph and of the number of routes that the certificate stores.
 
 `DLDS.Compression.compress_compact_bit_bound`
 
@@ -33,10 +35,6 @@ DLDS.Compression.compress_compact_bit_bound : ∀ (t : DLDS.NaturalDeduction.Tre
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/CompactForm/Bits.lean#L244)
-:::
-
-:::theorem "d-1f00736ca66405ac" (lean := "DLDS.Compression.compress_compact_checker_bound")
-Section 6.5
 
 `DLDS.Compression.compress_compact_checker_bound`
 
@@ -57,10 +55,13 @@ DLDS.Compression.compress_compact_checker_bound : ∀ (t : DLDS.NaturalDeduction
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/CompactForm/Bits.lean#L298)
+
 :::
 
-:::theorem "d-d29570cf9fa1a0f7" (lean := "DLDS.Size.DagProof.of_package")
-Theorem 6.10 An accepted package yields a dag-like proof
+:::theorem "Theorem 6.10. An accepted package yields a dag-like proof" (lean := "DLDS.Size.DagProof.of_package, DLDS.Size.DagProof.route_lower_bound, DLDS.Compression.compress_rooted_deduction")
+*Theorem 6.10. An accepted package yields a dag-like proof*
+
+If a package for a formula $`\varphi` is accepted and its certificate stores $`R` routes, then $`\varphi` has a dag-like natural deduction proof with at most $`1+R\,(5+5R)` lines. Consequently, if every dag-like proof of $`\varphi` has at least $`L` lines, every accepted certificate for $`\varphi` stores at least $`\sqrt{L/11}-1` routes.
 
 `DLDS.Size.DagProof.of_package`
 
@@ -76,10 +77,6 @@ Theorem 6.10 An accepted package yields a dag-like proof
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NaturalDeduction/Ordinary/RootedSupport.lean#L198)
-:::
-
-:::theorem "d-5e80db7d3a164d31" (lean := "DLDS.Size.DagProof.route_lower_bound")
-Theorem 6.10 An accepted package yields a dag-like proof
 
 `DLDS.Size.DagProof.route_lower_bound`
 
@@ -94,10 +91,6 @@ Theorem 6.10 An accepted package yields a dag-like proof
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/NaturalDeduction/Ordinary/RootedSupport.lean#L226)
-:::
-
-:::theorem "d-5a22f9a757574d7d" (lean := "DLDS.Compression.compress_rooted_deduction")
-Theorem 6.10 An accepted package yields a dag-like proof
 
 `DLDS.Compression.compress_rooted_deduction`
 
@@ -114,4 +107,5 @@ DLDS.Compression.compress_rooted_deduction : ∀ (t : DLDS.NaturalDeduction.Tree
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Compression/ContractionScan/Certificate.lean#L125)
+
 :::

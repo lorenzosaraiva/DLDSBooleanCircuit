@@ -9,14 +9,25 @@ import DLDS.Flow.ValidityResults
 open Verso.Genre Verso.Genre.Manual Informal
 set_option maxRecDepth 32768
 
+set_option maxHeartbeats 1600000
+
 #doc (Manual) "The main theorem" =>
 
 %%%
 number := false
 %%%
 
-:::theorem "d-c907b42a9d2c4a61" (lean := "DLDS.Flow.three_views")
-Theorem 3.16 Flow and its three views
+:::theorem "Theorem 3.16. Flow and its three views" (lean := "DLDS.Flow.three_views, DLDS.Flow.main, DLDS.Flow.main_with")
+*Theorem 3.16. Flow and its three views*
+
+For every DLDS $`d`:
+
+1. $`\mathrm{Flow}(d)` holds if and only if some certificate for $`d` passes every check;
+2. $`\mathrm{Flow}(d)` holds if and only if $`d` is well formed and the grid wired by $`d` accepts;
+3. $`\mathrm{Flow}(d)` holds if and only if $`d` is well formed, every root has an accepted reading, and every accepted reading of a root is closed;
+4. if $`\mathrm{Flow}(d)` holds, then the formula of every root of $`d` is derivable in natural deduction with no open assumption.
+
+*Proof idea.* By induction on the steps of the evaluation of Flow. The invariant is that every route at a vertex $`v` with dependency set $`\Gamma` comes with a natural deduction tree whose conclusion is the formula of $`v` and whose open assumptions are $`\Gamma`. A hypothesis gives a leaf. An introduction applies $`\supset`I to the tree of the route it reads, and an elimination applies $`\supset`E to the trees of the two routes it combines. Validity gives every root a route with empty dependency set, and the tree of that route is the derivation.
 
 `DLDS.Flow.three_views`
 
@@ -35,26 +46,6 @@ DLDS.Flow.three_views : ∀ (g : Graph),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/ValidityResults.lean#L21)
-:::
-
-:::theorem "d-72eb0e21ff436913" (lean := "DLDS.Flow.sound_of_some_productions")
-Section 3.7
-
-`DLDS.Flow.sound_of_some_productions`
-
-```
-DLDS.Flow.sound_of_some_productions : ∀ (d : Graph),
-  (∃ productionList, DLDS.Flow.ValidWith productionList d) →
-    ∀ v ∈ d.NODES, (Graph.neighborhood.outgoing v d).isEmpty = true → DLDS.NaturalDeduction.Derives [] v.FORMULA
-```
-
-Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-
-[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/Validity/ProductionValidity/Completeness.lean#L40)
-:::
-
-:::theorem "d-8430129b84355b83" (lean := "DLDS.Flow.main")
-Theorem 3.16 Flow and its three views
 
 `DLDS.Flow.main`
 
@@ -258,10 +249,6 @@ DLDS.Flow.main : ∀ (g : Graph) (c : DLDS.Flow.Certificate),
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/Validity/RootConsequences.lean#L13)
-:::
-
-:::theorem "d-0786d7b6c9346bac" (lean := "DLDS.Flow.main_with")
-Theorem 3.16 Flow and its three views
 
 `DLDS.Flow.main_with`
 
@@ -456,4 +443,24 @@ DLDS.Flow.main_with : ∀ (productionList : DLDS.Flow.ProductionList) (d : Graph
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 [Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/Validity/ProductionValidity/Main.lean#L14)
+
+:::
+
+:::theorem "Section 3.7" (lean := "DLDS.Flow.sound_of_some_productions")
+*Section 3.7*
+
+If the condition of Definition 3.6 holds for a list with only some of the productions of $`d`, or with only some of their seeds, the formula of each root is already derivable.
+
+`DLDS.Flow.sound_of_some_productions`
+
+```
+DLDS.Flow.sound_of_some_productions : ∀ (d : Graph),
+  (∃ productionList, DLDS.Flow.ValidWith productionList d) →
+    ∀ v ∈ d.NODES, (Graph.neighborhood.outgoing v d).isEmpty = true → DLDS.NaturalDeduction.Derives [] v.FORMULA
+```
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+[Lean source](https://github.com/lorenzosaraiva/DLDSBooleanCircuit/blob/main/src/DLDS/Flow/Validity/ProductionValidity/Completeness.lean#L40)
+
 :::
