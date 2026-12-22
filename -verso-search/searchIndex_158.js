@@ -1,0 +1,1 @@
+window.docContents[158].resolve({"/Verification-and-proof-search/#Deduction-graphs--Verification-and-proof-search":{"contents":"\n\n\n\n\n\n\n\n","context":"Deduction graphs","header":"3. Verification and proof search","id":"/Verification-and-proof-search/#Deduction-graphs--Verification-and-proof-search"}});

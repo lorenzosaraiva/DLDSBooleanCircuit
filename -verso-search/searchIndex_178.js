@@ -1,0 +1,1 @@
+window.docContents[178].resolve({"/Validity-and-its-three-views/#Deduction-graphs--Validity-and-its-three-views":{"contents":"\n\n\n\n","context":"Deduction graphs","header":"1. Validity and its three views","id":"/Validity-and-its-three-views/#Deduction-graphs--Validity-and-its-three-views"}});

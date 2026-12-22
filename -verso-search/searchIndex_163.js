@@ -1,0 +1,1 @@
+window.docContents[163].resolve({"/#Deduction-graphs":{"contents":"The definitions and theorems are arranged by thesis chapter. The listings use the short name Package in the DLDS namespace.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n","context":"","header":"Deduction graphs","id":"/#Deduction-graphs"}});

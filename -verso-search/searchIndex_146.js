@@ -1,0 +1,1 @@
+window.docContents[146].resolve({"/The-size-of-compressed-proofs/#Deduction-graphs--The-size-of-compressed-proofs":{"contents":"\n\n\n\n","context":"Deduction graphs","header":"4. The size of compressed proofs","id":"/The-size-of-compressed-proofs/#Deduction-graphs--The-size-of-compressed-proofs"}});
