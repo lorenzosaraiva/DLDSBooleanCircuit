@@ -1,0 +1,22 @@
+{
+  "MD4Lean": {
+    "url": "https://github.com/acmepjz/md4lean",
+    "rev": "6a3fb240133bcb7e1a066fdc784b3fdc304e3fc5",
+    "sha256": "3318d0b44e628215327e98b08957b46bca6b82ac4e44f8f8f9fdddcbddf65b36"
+  },
+  "subversoCompat": {
+    "url": "https://github.com/leanprover/subverso",
+    "rev": "21e4badfe6a6b94d0a4227b0de0cd42ab54e2b68",
+    "sha256": "225e2a4bdd6f5151d93874c0457303e2cbc25e932f6f66ba6948bd812211614c"
+  },
+  "versoCompat": {
+    "url": "https://github.com/leanprover/verso",
+    "rev": "7ad685cf1a9e10f4743ed712ff3af6ddb6ee3264",
+    "sha256": "bddc4195f684a64177fd604c80b61db46571ca3958fce8cbeb2ec9be8e4084f7"
+  },
+  "VBlueprint": {
+    "url": "https://github.com/leanprover/verso-blueprint",
+    "rev": "d1371c09923616b477ff2446890d95b63babdcc2",
+    "sha256": "c6007e8f17f76859a0794b7dba43512a542f6e7feb676c664db1ab3949537cfb"
+  }
+}

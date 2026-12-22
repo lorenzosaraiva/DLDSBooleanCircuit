@@ -1,0 +1,134 @@
+{
+  "version": "1.1.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "mathlib",
+      "dir": "../.lake/packages/mathlib",
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "plausible",
+      "dir": "../.lake/packages/plausible",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "LeanSearchClient",
+      "dir": "../.lake/packages/LeanSearchClient",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "importGraph",
+      "dir": "../.lake/packages/importGraph",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "proofwidgets",
+      "dir": "../.lake/packages/proofwidgets",
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "aesop",
+      "dir": "../.lake/packages/aesop",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "Qq",
+      "dir": "../.lake/packages/Qq",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "batteries",
+      "dir": "../.lake/packages/batteries",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "Cli",
+      "dir": "../.lake/packages/Cli",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "DLDSBooleanCircuit",
+      "dir": "..",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "subverso",
+      "dir": ".lake/packages/subversoCompat",
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "MD4Lean",
+      "dir": ".lake/packages/MD4Lean",
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "verso",
+      "dir": ".lake/packages/versoCompat",
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "VersoBlueprint",
+      "dir": ".lake/packages/VBlueprint",
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false
+    }
+  ],
+  "name": "ProofAtlas",
+  "lakeDir": ".lake"
+}

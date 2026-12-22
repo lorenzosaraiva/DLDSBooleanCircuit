@@ -27,6 +27,7 @@ then `lake build`.
 
 `src/DLDS/Statements.lean` lists the statements cited in the thesis, in its
 order, each with its axioms. `import DLDS` makes all of them available.
+The same statements can be browsed at https://lorenzosaraiva.github.io/DLDSBooleanCircuit/.
 
 ## Layout
 
@@ -36,6 +37,7 @@ order, each with its axioms. `import DLDS` makes all of them available.
   reads.
 - `data/`: the tables of the thesis. `python3 data/tables.py NAME`
   regenerates the table `data/NAME.tsv`.
+- `blueprint/`: the source of that site. Build it with `bash blueprint/build.sh`.
 
 ## References
 
